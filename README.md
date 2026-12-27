@@ -1,8 +1,8 @@
-# <Nombre del proyecto>
+# Cosas sueltas
 
-<Qué es, en una frase.>
+Aplicación personal para apuntar las cosas por hacer que no caben en ningún otro sitio, con foto y con quién puede ayudar.
 
-Para Claude: empezar por [CLAUDE.md](CLAUDE.md).
-
-<!-- Al crear un proyecto con esta plantilla: 1) leer CLAUDE.md de salvagzpr/ops; 2) completar lo que va entre < >;
-3) borrar los .md que no se usen, también del índice; 4) añadir la fila en docs/inventario.md de ops; 5) borrar este comentario. -->
+- Aplicación: https://salvagzpr.github.io/cosas-sueltas/
+- Este repositorio contiene solo código y documentación. Los datos se guardan en el dispositivo y, si se conecta, en una hoja de cálculo privada.
+- Cómo funciona: [docs/funcionamiento.md](docs/funcionamiento.md)
+- Para Claude: empezar por [CLAUDE.md](CLAUDE.md).
