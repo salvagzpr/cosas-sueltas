@@ -10,7 +10,8 @@
 | Fecha | Qué | Dónde | Resultado |
 |---|---|---|---|
 | 27/12/2026 | Las tres pruebas, en claro y oscuro | Chrome en el servidor de trabajo, 390 × 844 y 1280 × 860 | Correcto |
+| 27/12/2026 | Lo publicado coincide con el repositorio y la página carga | Chrome de Salvador, en GitHub Pages | Correcto; vacía, sin anotar nada |
 
 ## Sin comprobar
-- La hoja y el script reales.
+- El script en la hoja real: está copiado, pero no se ha ejecutado.
 - En el móvil: instalación, cámara, «Compartir» desde WhatsApp y formato exacto de los mensajes copiados.

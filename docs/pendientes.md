@@ -3,7 +3,7 @@
 Actualizado el 27/12/2026.
 
 ## Siguiente paso
-- [ ] Conectar la hoja: [instalar-la-hoja.md](instalar-la-hoja.md). Necesita la autorización de Salvador.
+- [ ] Conectar la hoja: [instalar-la-hoja.md](instalar-la-hoja.md). La hoja y el código ya están; faltan los pasos 4 a 8, que necesitan la autorización de Salvador.
 
 ## Por decidir (Salvador)
 - Nombre definitivo.
