@@ -12,4 +12,6 @@ Actualizado el 28/12/2026.
 - Más de una foto por cosa.
 
 ## Por comprobar
+- Que la conexión funciona en el móvil de Salvador con la versión 2.
+- Un enlace personal de otra hoja se acepta sin preguntar, aunque ya haya una conectada: valorar pedir confirmación.
 - En el móvil: instalación, cámara, «Compartir» desde WhatsApp y pegado de mensajes copiados.

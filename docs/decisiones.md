@@ -4,6 +4,7 @@ Lo más reciente, arriba.
 
 ## 28/12/2026
 - **Hoja conectada**, con el visto bueno de Salvador. El enlace personal lo abre él: contiene la clave y Claude no lo lee ni lo escribe.
+- **El enlace se recoge también con la aplicación abierta** (`recogeEnlace`, en `app.js`). Salvador avisó de que seguía saliendo «no está conectada».
 
 ## 27/12/2026
 - **Origen.** Salvador pide un sitio para las cosas por hacer que hoy apunta en una conversación de WhatsApp consigo mismo: visual, con foto, y con hueco para quién puede ayudar o a quién pedírselo.
