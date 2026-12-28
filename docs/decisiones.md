@@ -3,12 +3,14 @@
 Lo más reciente, arriba.
 
 ## 28/12/2026
+- **Alarma del móvil, descartada.** Salvador no la quiere a menos que sea con la función nativa, y una página no puede usarla. No proponer de nuevo la aplicación de apoyo.
+- **Mural organizable y tamaño por pieza**, petición de Salvador. Ver [organizar.md](organizar.md).
+- **Galería de iconos de Phosphor (MIT)**, petición de Salvador de acertar más con el dibujo. Sustituye a la norma de usar solo dibujos propios. Motivo: 197 iconos coherentes entre sí, gratuitos y sin conexión. Los propios siguen para elegirlos a mano. Descartados los logotipos de marcas.
 - **Nombre y diseño nuevos**, por orden de Salvador: no le gustaban el tema de costura ni «Cosas sueltas»; propuso notas y tareas. La dirección y el repositorio no cambian: cambiarlos rompería el enlace, la aplicación instalada y lo guardado en cada dispositivo.
 - **«Pasar» escribe en la hoja de la otra aplicación.** Sustituye al descarte del 27/12. Salvador preguntó si ya lo hacía y dijo que sería muy útil. Usa el enlace que cada aplicación ya guarda en el navegador.
 - **Varias cosas en una línea**, petición de Salvador. Se separan solas si está claro y, si no, se ofrece: «Comprar pan, leche y huevos» puede ser una sola compra.
 - **Fechas sí**, porque hacen falta para el calendario. Son opcionales. Sigue sin haber prioridades.
 - **Teléfonos solo en el dispositivo.** Motivo: son datos de otras personas y se recuperan con «Elegir contacto».
-- **Alarma del móvil: sin hacer.** Una página no puede abrir el reloj. Ver [telefono.md](telefono.md). Pendiente de que Salvador decida.
 - **Hoja conectada**, con el visto bueno de Salvador. El enlace personal lo abre él: contiene la clave y Claude no lo lee ni lo escribe.
 - **El enlace se recoge también con la aplicación abierta** (`recogeEnlace`, en `app.js`). Salvador avisó de que seguía saliendo «no está conectada».
 

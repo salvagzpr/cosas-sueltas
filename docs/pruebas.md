@@ -3,8 +3,9 @@
 ## Antes de publicar
 1. `node pruebas/prueba_texto.js`: ruido, separación, tipo y fechas.
 2. `node pruebas/prueba_script.js`: script con una hoja simulada.
-3. `python3 pruebas/prueba.py carpeta_capturas [oscuro]`: página completa con hoja simulada y service worker real. Necesita Playwright y Chrome; vuelve a generar los iconos.
-4. Mirar las capturas, en claro y en oscuro.
+3. `node pruebas/prueba_dibujos.js`: qué icono recibe cada texto.
+4. `python3 pruebas/prueba.py carpeta_capturas [oscuro]`: página completa con hoja simulada y service worker real. Necesita Playwright y Chrome; vuelve a generar los iconos.
+5. Mirar las capturas, en claro y en oscuro.
 
 ## Comprobado
 | Fecha | Qué | Dónde | Resultado |

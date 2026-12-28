@@ -2,7 +2,7 @@
 
 Estado el 28/12/2026: **conectada**. Salvador autorizó el permiso, limitado a esta hoja. Hay una sola implementación: para cambiar el script, publicar una versión nueva sobre ella. Comprobado en Chrome con datos de prueba, ya borrados: una cosa con foto sube, vuelve de la hoja idéntica y se borra. Salvador indica que también lo ha abierto en el móvil; no comprobado por Claude.
 
-28/12/2026, 03:36: publicada la versión 2 del script (columnas «Tipo» y «Fecha y hora») sobre la misma implementación. El enlace personal no cambia. Las columnas se crean solas la primera vez que se abre la aplicación.
+28/12/2026: publicada la versión 3 del script (columnas «Tipo», «Fecha y hora», «Orden» y «Tamaño») sobre la misma implementación. El enlace personal no cambia. Las columnas se crean solas la primera vez que se abre la aplicación.
 
 Lo que sigue sirve para repetir la instalación. Solo Salvador puede dar la autorización del paso 4 y abrir el enlace personal. Cuenta: la personal.
 

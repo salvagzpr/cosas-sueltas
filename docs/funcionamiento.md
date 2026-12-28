@@ -5,7 +5,8 @@
 |---|---|
 | `index.html`, `estilo.css` | Estructura y aspecto |
 | `texto.js` | Convierte lo escrito, pegado o compartido en cosas |
-| `dibujos.js` | Dibujos: cuál toca según las palabras, y sus colores |
+| `galeria.js` | Iconos y palabras; se genera desde `galeria/` |
+| `dibujos.js` | Qué dibujo toca y sus colores |
 | `traspaso.js` | Paso a las hojas de otras aplicaciones |
 | `datos.js` | Guardado en el dispositivo, cola y envío a la hoja |
 | `app.js` | Pantallas |
@@ -20,13 +21,13 @@
 
 ## Cada cosa
 - Los campos se guardan solos. Tipos: Tarea y Nota; lo anterior al 28/12/2026 no lo lleva y se deduce al mostrarlo. Estados: Por hacer, Hecha (en una nota, «Archivar») y En otro sitio. Los dos últimos están en Archivo y se pueden devolver.
-- Orden: primero lo que tiene fecha; después, lo último anotado.
+- Orden: primero lo que tiene fecha; después, lo último anotado. Se cambia a mano: [organizar.md](organizar.md).
 - «Enviar a alguien» abre el menú de compartir del dispositivo con el texto; no envía nada por sí solo.
 - Las personas se agrupan sin distinguir mayúsculas ni tildes.
 
 ## Datos
 - Navegador: `cs-cosas`, `cs-cola`, `cs-cola-fotos` y `cs-enlace` en localStorage; fotos en IndexedDB (`cosas-sueltas`, almacén `fotos`).
-- Hoja: pestaña «Cosas», una fila por cosa, y «Fotos», con cada foto en trozos de 45.000 caracteres. Las columnas de «Cosas» se pueden mover, no renombrar. «Tipo» y «Fecha y hora» se añaden solas si faltan (`NUEVAS`, en el script). «Tela» guarda ahora el dibujo elegido a mano, `dib:clave`.
+- Hoja: pestaña «Cosas», una fila por cosa, y «Fotos», con cada foto en trozos de 45.000 caracteres. Las columnas de «Cosas» se pueden mover, no renombrar. «Tipo», «Fecha y hora», «Orden» y «Tamaño» se añaden solas si faltan (`NUEVAS`, en el script). «Tela» guarda ahora el dibujo elegido a mano, `dib:clave`.
 - También en localStorage: `cs-traspasos` (cola) y `cs-telefonos`.
 - Todo cambio entra en la cola y sale cuando la hoja lo confirma. Las fotos van antes que las cosas.
 - Si dos dispositivos cambian lo mismo, queda el cambio posterior («Último cambio»). Un borrado se aplica siempre.

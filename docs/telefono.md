@@ -7,4 +7,4 @@
 ## Alarma del móvil: no es posible desde la página
 Chrome solo abre actividades de Android marcadas como `BROWSABLE` ([documentación](https://developer.chrome.com/docs/android/intents)) y, según un foro, la del reloj de Android no lo está. No comprobado en el móvil de Salvador.
 
-Opción propuesta, sin empezar: una aplicación mínima de Android que reciba la hora y el texto desde la página y ponga la alarma. Se compilaría gratis en GitHub Actions y habría que instalarla a mano. Mientras tanto, el aviso lo da el calendario.
+**Descartada el 28/12/2026 por Salvador:** solo la quiere con la función nativa. También queda descartada la aplicación mínima de Android que habría hecho de puente. El aviso lo da el calendario.
