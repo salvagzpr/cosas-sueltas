@@ -1,0 +1,198 @@
+# icono | nombre | color | palabras sin tildes. * = cualquier terminación; ~ = palabra débil (verbo general): cede ante un objeto. El plural se añade solo.
+bicycle|Bicicleta|cielo|bici, bicicleta, ciclis*, pedal*
+motorcycle|Moto|noche|moto, yamaha, scooter
+car-profile|Coche|rojo|coche, peugeot, furgoneta
+steering-wheel|Conducir|noche|volante, ~conducir, carnet de conducir, autoescuela
+tire|Neumático|sol|neumatic*, rueda, pinchazo
+gas-pump|Gasolina|rojo|gasolina, gasoil, diesel, gasolinera, repostar
+garage|Garaje|azul|garaje, cochera, aparcamiento, parking, ~aparcar
+engine|Motor|naranja|motor, aceite del coche, taller, mecanico, itv, correa de distribucion, embrague
+seatbelt|Seguro del coche|azul|seguro del coche, seguro de la moto, dgt
+traffic-cone|Tráfico|naranja|multa, trafico, radar
+taxi|Taxi|sol|taxi, uber, cabify, blablacar
+train|Tren|verde|tren, renfe, en ave, cercanias, estacion
+bus|Autobús|rojo|autobus, bus, autocar
+subway|Metro|azul|metro, tranvia
+airplane-tilt|Avión|cielo|avion, vuelo, aeropuerto, ryanair, vueling, embarque
+boat|Barco|cielo|barco, ferry, crucero, kayak, piragua, canoa, vela
+suitcase-rolling|Equipaje|naranja|maleta, equipaje, ~viajar, viaje
+backpack|Mochila|verde|mochila, macuto
+globe-hemisphere-west|País|menta|francia, paris, portugal, lisboa, italia, londres, inglaterra, brasil, extranjero, pais, europa, erasmus, consulado, embajada
+map-trifold|Mapa|sol|mapa, itinerario, plano, ruta, caminito, cartografia, qgis
+map-pin|Lugar|rosa|direccion, ubicacion, local, ~sitio, ~lugar, donde esta
+compass|Orientación|azul|brujula, orientacion, scout*, escult*, clan, kraal, patrulla, lobato, manada, pionero, ruter
+tent|Acampada|verde|tienda de campana, acampa*, camping, campamento, refugio, vivac
+campfire|Fuego de campamento|noche|hoguera, fogata, barbacoa, velada
+person-simple-hike|Senderismo|verde|sender*, caminata, excursion, ~andar, caminar, camino, trekking
+mountains|Montaña|cielo|montana, sierra, pico, cumbre, escalad*, escalar
+binoculars|Observar|verde|prismaticos, telescopio, ~observar, aves, avistamiento
+sailboat|Playa|cielo|playa, costa, mar
+umbrella|Paraguas|azul|paraguas, lluvia, chubasquero, impermeabl*
+snowflake|Nieve|cielo|nieve, esqui*, frio
+sun|Sol|sol|sol, crema solar, ~verano, protector solar
+key|Llaves|sol|llave, copia de la llave, candado, cerradura, cerrajer*
+house-line|Casa|naranja|casa, piso, hogar, alquil*, casero, fianza, inquilin*, hipoteca
+buildings|Edificio|azul|edificio, comunidad, vecin*, inmobiliaria, portal, ascensor
+door-open|Puerta|naranja|puerta, pasillo, entrada de casa, timbre
+bed|Dormitorio|lila|cama, colchon, sabana, almohada, edredon, habitacion, dormitorio, ~dormir, siesta
+couch|Sofá|verde|sofa, sillon, salon
+chair|Silla|sol|silla, taburete, mueble, wallapop
+table|Mesa|naranja|mesa, escritorio
+lamp|Lámpara|noche|lampara, flexo, foco
+lightbulb-filament|Bombilla|noche|bombilla, luz, luces, led, iluminacion
+plug|Electricidad|sol|enchufe, electric*, regleta, cable, alargador, interruptor
+plug-charging|Cargador|menta|cargador, ~cargar, bateria, powerbank, pilas, pila
+bathtub|Baño|cielo|bano, banera, aseo
+shower|Ducha|cielo|ducha, mampara, alcachofa
+toilet|Váter|lila|vater, inodoro, cisterna, retrete
+drop|Agua|azul|agua, fuga, gotera, humedad
+pipe-wrench|Fontanería|rojo|fontaner*, tuberia, grifo, desague, caldera, termo
+washing-machine|Lavadora|cielo|lavadora, colada, secadora, lavavajillas
+broom|Limpieza|menta|limpi*, barrer, fregar, escoba, ~recoger, ~ordenar, polvo
+spray-bottle|Productos de limpieza|menta|detergente, lejia, suavizante, limpiacristales
+trash|Basura|noche|basura, ~tirar, contenedor, trastos, punto limpio, papelera
+recycle|Reciclar|verde|recicl*
+image-square|Cuadro|rosa|cuadro, poster, lamina
+user-rectangle|Espejo|cielo|espejo
+knife|Cuchillo|noche|cuchillo, navaja, cubierto, ~afil*
+hammer|Martillo|sol|martillo, clavo, ~colgar, ~clavar, ~montar, ~arregl*, ~repar*, bricolaje, carpinter*
+screwdriver|Destornillador|rojo|destornillador, tornill*, atornill*, taco
+wrench|Herramientas|sol|herramienta, tuerca, arandela, taladr*, broca, alicate
+paint-roller|Pintar|rosa|pintar, pintura, rodillo, barniz*, esmalte, lijar, lija, brocha
+ladder|Escalera|naranja|escalera, estanteria, balda
+ruler|Medidas|sol|medir, medida, metro cuadrado, regla, hueco
+package|Paquete|naranja|paquete, caja, cajita, envio, pedido, correos, seur, ~recoger paquete, mudanza, embalar, almacen, devolucion
+clipboard-text|Inventario|cielo|inventario, checklist, material, listado, lista, plantilla, ficha
+shopping-cart|Compra|sol|~comprar, compra, supermercado, mercadona, lidl, carrito
+shopping-bag|Tienda|rosa|tienda, amazon, rebajas, ikea, decathlon, leroy, centro comercial
+t-shirt|Ropa|lila|ropa, camiseta, camisa, uniforme, jersey
+pants|Pantalón|azul|pantalon, vaqueros, chandal
+hoodie|Abrigo|verde|abrigo, sudadera, chaqueta, chaleco, plumas
+sneaker|Zapatillas|rojo|zapatill*, zapato, calzado, cordones
+boot|Botas|naranja|bota
+sock|Calcetines|rosa|calcetin*, ropa interior, calzoncillo
+needle|Coser|lila|coser, costura, aguja, hilo, boton, remendar, modista
+watch|Reloj|noche|reloj, pulsera
+sunglasses|Gafas|sol|gafas, lentillas, oculista, optica, graduar
+scissors|Peluquería|rosa|pelo, peluquer*, tijera, barber*, barba, ~cortar
+money|Dinero|verde|dinero, efectivo, billete, bizum, ~pagar, deuda, euro, precio, prestamo
+bank|Banco|azul|banco, transferencia, cuenta corriente, iban, myinvestor
+credit-card|Tarjeta|noche|tarjeta, suscripcion, cuota
+piggy-bank|Ahorro|rosa|ahorr*, hucha, inversion, invertir, fondo indexado, fondo de inversion, plan de pensiones
+receipt|Factura|menta|factura, recibo, ticket de compra, garantia, gastos, reembolso
+calculator|Cuentas|sol|presupuesto, calcul*, contabilidad, cuentas, impuesto, irpf
+scales|Legal|azul|abogad*, juicio, legal, notari*, ley, denuncia, reclamacion, reclamar
+gavel|Administración|naranja|hacienda, ayuntamiento, junta de andalucia, tramite, seguridad social, sepe, administracion
+identification-card|Documentación|azul|dni, pasaporte, carnet, identidad, tarjeta sanitaria, padron, certificado digital, firma digital
+signature|Firma|lila|firma, firmar, contrato, autorizacion
+certificate|Certificado|sol|certificad*, titulo, diploma, acreditacion
+file-text|Documento|cielo|documento, informe, papeles, solicitud, formulario, memoria, pdf, word, instancia, ~redactar
+printer|Imprimir|menta|imprimir, impresora, tinta, escanear, fotocopia, imprenta, plastificar
+paperclip|Adjunto|lila|adjunto, clip, archivador, carpeta
+envelope-simple|Correo|rosa|correo, email, mail, carta, newsletter, postal, buzon
+chat-circle-text|Mensaje|rosa|mensaje, whatsapp, telegram, ~escribir a, ~contestar, ~responder, ~avisar, ~decir*, grupo de whatsapp
+phone-call|Llamada|cielo|~llam*, llamada, telefono, linea directa, asistencia, numero de
+megaphone|Difusión|naranja|anuncio, publicidad, difusion, campana de, cartel, promocion, redes sociales, instagram, publicar
+microphone-stage|Locución|rojo|locucion, microfono, voz, ~grabar, podcast, entrevista, radio, cantar, karaoke, doblaje
+headphones|Auriculares|noche|auricular*, cascos, soundcore, audiolibro, playlist, spotify, ~escuchar
+piano-keys|Piano|noche|piano, teclado, organo, sintetizador
+guitar|Guitarra|naranja|guitarra, ukelele, cuerda de guitarra
+music-notes|Música|noche|music*, partitura, melodia, cancion, solfeo, acorde, flauta, violin, instrumento, coro
+vinyl-record|Disco|rojo|disco, vinilo, album de
+ticket|Entradas|rojo|entradas, concierto, festival, ~sacar entradas, espectaculo, billete de
+mask-happy|Teatro|lila|teatro, obra de teatro, ensayo, disfraz, macbeth, carnaval, actuacion, comedia
+film-slate|Cine|rojo|cine, pelicula, peli, documental, cortometraje, rodaje
+television-simple|Televisión|azul|serie, television, tele, netflix, hbo, filmin, capitulo
+video-camera|Vídeo|menta|video, youtube, videollamada, zoom, montaje, ~editar
+camera|Cámara|sol|foto, camara, fotograf*, revelar, carrete, retrato
+images|Álbum|cielo|album, imagenes, galeria, fotos
+palette|Arte|rosa|arte, dibujo, dibujar, acuarela, ilustracion, manualidad*, logo, diseno, cartulina
+game-controller|Videojuegos|lila|videojuego, consola, play station, nintendo, steam, partida
+puzzle-piece|Dinámica|naranja|dinamica, puzzle, puzle, rompecabezas, juego, juegos, actividad, gymkana, escape room
+checkerboard|Juegos de mesa|sol|ajedrez, juego de mesa, parchis, catan
+cards|Cartas|rojo|baraja, cartas, naipes, poker
+gift|Regalo|rojo|regal*, detalle para, amigo invisible, reyes magos
+cake|Cumpleaños|rosa|cumple*, tarta, bizcocho, aniversario, velas
+confetti|Fiesta|lila|fiesta, celebra*, nochevieja, navidad, boda, despedida, feria, bautizo, comunion
+calendar-dots|Cita|naranja|~cita, calendario, agenda, fecha, evento, plan anual, planificacion, calendarizar, trimestre
+users-three|Reunión|azul|reunion, comite, asamblea, ~equipo, ~grupo, consejo, junta, ~padres, asociacion
+handshake|Acuerdo|verde|acuerdo, socio, voluntari*, colaborar, ayudar, favor, ong
+coffee|Café|naranja|cafe, cafeter*, te verde, infusion, desayun*, merienda
+fork-knife|Comer fuera|rojo|restaurante, cena, ~cenar, comida, ~comer, almuerzo, tapas, bar, menu, ~reservar mesa
+cooking-pot|Cocinar|naranja|cocin*, receta, guiso, olla, sarten, tupper, lentejas, arroz, paella, puchero
+bread|Pan|sol|pan, harina, panader*, masa madre, levadura, tostada
+carrot|Verdura|verde|verdura, zanahoria, fruta, patata, tomate, cebolla, lechuga, fruteria, huerta
+cheese|Queso|sol|queso, leche, yogur, mantequilla, nata
+fish|Pescado|cielo|pescad*, atun, salmon, sushi, pesca, acuario, pez
+hamburger|Hamburguesa|naranja|hamburguesa, carne, pollo, kebab, carnicer*
+pizza|Pizza|rojo|pizza
+egg|Huevos|sol|huevo, tortilla
+wine|Vino|rojo|vino, bodega, cata
+beer-stein|Cerveza|sol|cerveza, cana, birra, ~quedar a tomar
+ice-cream|Helado|rosa|helado, postre, dulce, chocolate, galleta, turron, pina
+tooth|Dentista|cielo|dentista, diente, muela, ortodoncia, empaste, limpieza dental
+stethoscope|Médico|rosa|medic*, doctor*, hospital, centro de salud, consulta, revision medica, urgencias, operacion
+pill|Medicinas|rojo|pastilla, farmacia, medicina, medicamento, vitamina, ibuprofeno, receta medica, jarabe, antihistaminic*
+syringe|Vacuna|menta|vacuna, inyeccion
+drop-half-bottom|Sangre|rojo|sangre, sanguineo, analisis, analitica, donar sangre, hemograma
+first-aid-kit|Botiquín|rojo|botiquin, tirita, venda, primeros auxilios, betadine
+person-simple-tai-chi|Fisioterapia|lila|fisio*, espalda, estiramiento, yoga, pilates, masaje, medita*, rodilla
+brain|Mente|rosa|psicolog*, terapia, memoria visual, mente, concentracion
+barbell|Gimnasio|noche|gimnasio, gym, pesas, entren*, dominadas, musculacion
+person-simple-run|Correr|verde|correr, carrera, maraton, running, atletismo
+person-simple-swim|Nadar|cielo|nadar, natacion, piscina, banador, gorro
+soccer-ball|Fútbol|verde|futbol, balon, porteria, partido, betis, sevilla fc
+racquet|Raqueta|sol|padel, raqueta, tenis, pala, badminton, pista
+basketball|Baloncesto|naranja|baloncesto, basket, canasta
+trophy|Reto|sol|torneo, premio, reto, desafio, competicion, concurso, meta
+dog|Perro|naranja|perr*, pienso, correa del perro, cachorro
+cat|Gato|lila|gat[oa], arenero
+paw-print|Mascota|menta|veterinari*, mascota, animal, animales, conejo, hamster
+bird|Pájaro|cielo|pajaro, canario, gallina, paloma
+bug|Insectos|verde|insecto, hormiga, cucaracha, mosquito, plaga, avispa, abeja
+potted-plant|Planta|menta|planta, maceta, ~regar, trasplant*, cactus, suculenta
+tree|Árbol|verde|arbol*, bosque, podar, poda, encina, olivo, reforesta*, arboleda
+flower|Flor|rosa|flor, flores, ramo, floristeria, herbacea, polen
+shovel|Jardín|naranja|jardin*, huerto, semilla, abono, cesped, compost, sustrato
+leaf|Naturaleza|verde|naturaleza, ambiental, medio ambiente, sostenib*, ecolog*, biodiversidad, especie
+book-open-text|Libro|azul|libro, ~leer, novela, lectura, poema, poesia, comic, goodreads
+books|Biblioteca|azul|biblioteca, librer*, estanteria de libros, coleccion
+newspaper|Noticias|cielo|periodico, noticia, articulo, prensa, revista, blog
+graduation-cap|Estudios|azul|curso, estudi*, universidad, master, examen, matricula, beca, academia, grado, oposicion*
+chalkboard-teacher|Formación|verde|formacion, clase, profesor*, prof, taller de, charla, ponencia, presentacion, ~ensenar, tutoria, comunicacion eficaz, webinar
+translate|Idiomas|lila|idioma, frances, ingles, portugues, traduc*, vocabulario, duolingo, assimil, aleman, italiano
+notebook|Cuaderno|sol|cuaderno, libreta, apuntes, diario, bitacora, acta
+pencil-simple-line|Escribir|sol|escrib*, texto, relato, guion, borrador, boligrafo, lapiz
+flask|Ciencia|menta|experimento, laboratorio, ciencia, quimica
+briefcase|Trabajo|noche|trabajo, oficina, curro, empresa, cliente, licitacion, empleo, jefe, proyecto
+identification-badge|Currículum|azul|curriculum, cv, linkedin, perfil, candidatura, oferta de trabajo
+chart-line-up|Datos|verde|grafico, estadistica, datos, excel, hoja de calculo, bolsa, acciones, rentabilidad
+laptop|Ordenador|menta|ordenador, portatil, pc, windows, programa, formatear, instalar
+device-mobile|Móvil|cielo|movil, telefono movil, pantalla de inicio, android, aplicacion, app, widget, tarifa, sim
+browser|Web|azul|web, pagina, dominio, internet, online, enlace, navegador
+code|Código|noche|codigo, github, script, program*, python, bug, repositorio, api
+robot|IA|lila|ia, claude, chatgpt, inteligencia artificial, robot, gemini, automatiza*
+wifi-high|Conexión|azul|wifi, router, fibra, cobertura, antena
+password|Contraseña|noche|contrasen*, clave, bitwarden, pin, cuenta de google, ~recuperar cuenta
+hard-drives|Copias|verde|copia de seguridad, disco duro, backup, nube, drive, almacenamiento, usb, pendrive
+download-simple|Descargar|cielo|~descargar, ~bajar de, ~bajarse, torrent, descarga
+magnifying-glass|Buscar|sol|~buscar, ~averiguar, ~investigar, ~mirar, ~encontrar, ~consultar, ~informar*, ~comparar, ~comprobar, ~revisar
+list-checks|Pendientes|cielo|tareas, pendientes, ~terminar, ~acabar, ~completar, ~organizar, ~planificar, ~preparar, ~hacer
+arrows-clockwise|Actualizar|menta|~actualizar, ~renovar, ~cambiar, ~mejorar, ~sustituir, renovacion
+lightbulb|Idea|sol|idea, ~inventar, ~pensar, ocurrencia, propuesta, brainstorming
+quotes|Frase|rosa|frase, cita de, refran, chiste, verso, dicho
+question|Duda|lila|duda, ~preguntar, pregunta, por que, encuesta, quiz
+heart|Personal|rosa|novi[oa], pareja, amor, san valentin, cita con
+baby|Niños|cielo|bebe, nin[oa], sobrin*, guarderia, panales, hij[oa], colegio, cole
+users|Gente|naranja|~quedar, amig[oa], familia, prim[oa], herman[oa], madre, padre, abuel[oa], ~visitar, ~hablar, ~invitar
+hand-heart|Agradecer|rojo|~agradecer, gracias, donar, donacion, solidari*
+arrow-u-up-left|Devolver|naranja|~devolver, ~prestar, prestado, ~pedir, ~recuperar
+fire-extinguisher|Seguridad|rojo|extintor, alarma, emergencia, seguridad, prevencion, riesgos
+church|Religioso|lila|iglesia, misa, parroquia, cofradia, semana santa, hermandad
+cassette-tape|Audio|naranja|audio, cinta de cassette, sonido, altavoz, mezcla
+armchair|Descanso|menta|descansar, vacaciones, relax, tarde libre
+hotel|Hotel|noche|hotel, hostal, albergue, airbnb, alojamiento, ~reservar
+alarm|Hora|noche|despertador, ~madrugar, hora de, horario, turno
+moon-stars|Noche|noche|estrellas, astronom*, constelacion*, eclipse, luna
+planet|Espacio|noche|planeta, espacio, geolog*
+hourglass|Plazo|naranja|plazo, vence, caduc*, fecha limite, ultimo dia, urgente
