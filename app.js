@@ -56,7 +56,12 @@ function pinta(){
 function cielo(){const d=new Date,h=d.getHours()+d.getMinutes()/60,m=h<6.5||h>=21?'noche':h<9.5?'alba':h<18?'dia':'ocaso',dn=h>=6.5&&h<21,t=dn?(h-6.5)/14.5:((h+3)%24)/9.5;$('#cab').dataset.h=m;const a=$('#astro');a.setAttribute('cx',150+t*230);a.setAttribute('cy',92-Math.sin(Math.PI*t)*52);
   const l=vivas().filter(x=>x.cuando&&dias(x.cuando)<=0).length;$('#hoy').textContent=d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})+(l?` · ${l==1?'una cosa':l+' cosas'} para hoy`:'')}
 // Quita el encabezado de WhatsApp de lo que se guardó con él.
-function limpiaGuardadas(){const l=DATOS.todas().filter(d=>viva(d)&&TEXTO.sucia(d));for(const d of l){const x=TEXTO.una(TEXTO.limpia([d.n,d.nota].filter(Boolean).join('\n')).t);x?guarda({...d,n:x.n,nota:x.nota||'',url:d.url||x.url||''}):DATOS.quita(d.id)}pinta();dice(l.length==1?'Una anotación limpia':`${l.length} anotaciones limpias`,()=>{l.forEach(guarda);pinta()})}
+function limpiaGuardadas(){const l=DATOS.todas().filter(d=>viva(d)&&TEXTO.sucia(d)),mas=[];
+  // El enlace va con el texto: hay mensajes que solo eran un enlace y sin él quedarían vacíos. Nunca se borra nada.
+  for(const d of l){const t=TEXTO.limpia([d.n,d.nota,d.url].filter(Boolean).join('\n')).t,p=TEXTO.partes(t),s=p.length==1&&p[0].si?p[0].l:null,x=s?s[0]:TEXTO.una(t);if(!x)continue;reparte(d,s||[x],mas)}
+  pinta();dice((l.length==1?'Una anotación limpia':`${l.length} anotaciones limpias`)+(mas.length?`; ${mas.length} más al separar`:''),()=>{mas.forEach(DATOS.quita);l.forEach(guarda);pinta()})}
+/** La primera parte se queda en la anotación, con su foto; las demás son nuevas, a continuación. */
+function reparte(d,l,mas=[]){const x=l[0],ms=Date.now();guarda({...d,n:x.n,nota:x.nota||'',url:x.url||d.url||''});l.slice(1).forEach((y,i)=>{const c={id:nuevoId(ms,mas.length+i+1),...y,quien:d.quien||'',est:'Por hacer',alta:d.alta||hoy(),...(d.cuando&&{cuando:d.cuando})};guarda(c);mas.push(c.id)});return mas}
 
 // ---------- anotar ----------
 let sinGuardar={t:'',f:'',q:[],o:''};
@@ -115,10 +120,10 @@ function panelPasa(id,sale){const d=()=>DATOS.una(id),T=TRASPASO,bot=(k,x,no)=>`
   $('#sk').onclick=()=>{const s=$('#so').value.trim();sale({est:'En otro sitio',sitio:s,fin:hoy()},s?`Apartada: está en «${s}»`:'Apartada')};ve()}
 
 // ---------- una anotación ----------
-function abreCosa(id){const d=DATOS.una(id);if(!d)return;abierta=id;const e=d.est||'Por hacer',ab=e=='Por hacer',enl=/^https?:\/\//i.test(d.url||''),nota=esNota(d);
+function abreCosa(id){const d=DATOS.una(id);if(!d)return;abierta=id;const e=d.est||'Por hacer',ab=e=='Por hacer',enl=/^https?:\/\//i.test(d.url||''),nota=esNota(d),sep=TEXTO.partes(d.n).find(p=>p.n);
   let t;const campos={cn:'n',cq:'quien',no:'nota',cu:'url'},echa=()=>{clearTimeout(t);t=0;const a=DATOS.una(id);if(!a||!$('#cn'))return;const x={...a};for(const k in campos)x[campos[k]]=$('#'+k).value.trim();x.n=x.n.replace(/\s+/g,' ')||a.n;if(x.url&&!/^[a-z]+:/i.test(x.url)&&/^\S+\.\S+$/.test(x.url))x.url='https://'+x.url;if(Object.values(campos).some(k=>(x[k]||'')!=(a[k]||'')))guarda(x)};
   abre(`<div class="cab" style="${DIBUJOS.estilo(d)}">${d.foto?`<img data-f="${H(d.foto)}" alt="">`:DIBUJOS.de(d)}<textarea id="cn" rows="1" lang="es" aria-label="Título">${H(d.n)}</textarea></div>
-<div class="cue">${ab?`${segT(tipo(d))}<button class="bot pri gr" id="he">${TIC}${nota?'Archivar':'Hecha'}</button><div class="acc"><button id="ca">${IC.cal}${d.cuando?H(cuandoT(d.cuando)):'Calendario'}</button><button id="wa0">${IC.wa}WhatsApp</button><button id="pe">${IC.env}Enviar</button><button id="os">${IC.pasa}Pasar</button></div>`:'<button class="bot pri gr" id="vu">Volver a ponerla en el mural</button>'}<div id="ds"></div>
+<div class="cue">${ab?`${segT(tipo(d))}<button class="bot pri gr" id="he">${TIC}${nota?'Archivar':'Hecha'}</button><div class="acc"><button id="ca">${IC.cal}${d.cuando?H(cuandoT(d.cuando)):'Calendario'}</button><button id="wa0">${IC.wa}WhatsApp</button><button id="pe">${IC.env}Enviar</button><button id="os">${IC.pasa}Pasar</button></div>${sep?`<button class="tx" id="se">Separar en ${sep.n}</button>`:''}`:'<button class="bot pri gr" id="vu">Volver a ponerla en el mural</button>'}<div id="ds"></div>
 <label>Notas<textarea id="no" rows="3" lang="es">${H(d.nota)}</textarea></label><label>Quién me puede ayudar, o a quién pedírselo<input id="cq" list="gl" autocomplete="off" value="${H(d.quien)}"></label><datalist id="gl">${gente()}</datalist>
 <label>Enlace<input id="cu" inputmode="url" autocomplete="off" value="${H(d.url)}"></label>${enl?`<a class="tx" href="${H(d.url)}" target="_blank" rel="noopener noreferrer">Abrir el enlace</a>`:''}
 <div class="acc"><button id="fc">${IC.cam}Cámara</button><button id="fg">${IC.gal}Galería</button>${d.foto?`<button id="fq">${IC.dib}Quitar foto</button>`:`<button id="te">${IC.dib}Dibujo</button>`}</div><div id="dd"></div>
@@ -127,7 +132,8 @@ function abreCosa(id){const d=DATOS.una(id);if(!d)return;abierta=id;const e=d.es
   const cambia=x=>{echa();guarda({...DATOS.una(id),...x})},repinta=x=>{cambia(x);alCerrar=null;abreCosa(id)},sale=(x,msg,des)=>{echa();const antes=DATOS.una(id);cambia(x);alCerrar=null;cierra();dice(msg,des===null?null:()=>{des?.();guarda(antes);pinta()})};
   const foto=async v=>{try{const f=await DATOS.ponFoto(v);repinta({foto:f});DATOS.subeFoto(f)}catch{dice('No se ha podido guardar la foto en este dispositivo.')}},panel=(b,f)=>{const s=$('#ds'),ya=s.dataset.p==b.id&&s.innerHTML;s.innerHTML='';s.dataset.p=b.id;$$('.acc .si').forEach(x=>x.classList.remove('si'));if(!ya){b.classList.add('si');f()}};
   if(ab){$('#he').onclick=()=>{echa();alCerrar=null;cierra();hecha(id)};$$('.seg [data-t]').forEach(b=>b.onclick=()=>repinta({tipo:b.dataset.t}));$('#ca').onclick=e=>panel(e.currentTarget,()=>panelCal(id,cambia));$('#wa0').onclick=e=>panel(e.currentTarget,()=>panelWa(id,cambia));$('#os').onclick=e=>panel(e.currentTarget,()=>{echa();panelPasa(id,sale)});$('#pe').onclick=()=>{echa();manda(DATOS.una(id))}}
-  else $('#vu').onclick=()=>sale({est:'Por hacer',fin:'',sitio:''},'Vuelve a estar en el mural');
+  if($('#se'))$('#se').onclick=()=>{echa();const a=DATOS.una(id),p=TEXTO.partes(a.n,{separa:new Set([a.n])})[0];if(!p?.si)return dice('Ya no hay varias cosas en esa línea.');const mas=reparte(a,[{...p.l[0],nota:a.nota},...p.l.slice(1)]);alCerrar=null;cierra();dice(`Separada en ${p.n}`,()=>{mas.forEach(DATOS.quita);guarda(a);pinta()})};
+  if(!ab)$('#vu').onclick=()=>sale({est:'Por hacer',fin:'',sitio:''},'Vuelve a estar en el mural');
   $('#fc').onclick=()=>elige('cam',foto);$('#fg').onclick=()=>elige('gal',foto);
   if($('#fq'))$('#fq').onclick=()=>{echa();const f=DATOS.una(id).foto;repinta({foto:''});dice('Foto quitada',()=>{const a=DATOS.una(id);if(!a)return;guarda({...a,foto:f});DATOS.subeFoto(f);abierta==id?(alCerrar?.(),alCerrar=null,abreCosa(id)):pinta()})};
   if($('#te'))$('#te').onclick=()=>{const x=$('#dd');if(x.innerHTML){x.innerHTML='';return}x.innerHTML=`<div class="dibs">${DIBUJOS.lista.map(k=>`<button data-k="${k}" style="${DIBUJOS.vars(k)}" aria-label="${DIBUJOS.nombre(k)}">${DIBUJOS.svg(k)}</button>`).join('')}</div>`;$$('[data-k]',x).forEach(b=>b.onclick=()=>repinta({tela:'dib:'+b.dataset.k}));x.scrollIntoView({block:'nearest'})};

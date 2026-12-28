@@ -42,7 +42,7 @@ function trozos(t){t=limpiaL(t);if(/https?:|[()«»"“”]/.test(t)||APUNTE.tes
   l=l.flatMap(x=>{const p=x.split(/\s+y\s+/);if(p.length<2)return[x];const o=[p[0]];for(const y of p.slice(1))verbo(y)&&verbo(o[0])&&y.includes(' ')&&o.at(-1).includes(' ')?o.push(y):o[o.length-1]+=' y '+y;return o});
   l=l.map(x=>x.replace(/^y\s+/i,''));const verbos=l.length>1&&l.every(verbo);
   if(!verbos&&l.length>1){const u=l.at(-1).match(/^(.+?)\s+[ye]\s+(.+)$/);if(u&&!pc)l.splice(-1,1,u[1],u[2])}
-  if(l.length<2||l.some(x=>!/\p{L}/u.test(x)))return null;const pal=x=>x.split(/\s+/).length,cortos=l.every(x=>pal(x)<=3&&!cuando(x)),seguro=(verbos&&/,\s/.test(t))||pc||(l.length>2&&cortos&&!l.some(verbo));
+  if(l.length<2||l.some(x=>!/\p{L}/u.test(x)))return null;const pal=x=>x.split(/\s+/).length,cortos=l.every(x=>pal(x)<=3&&!cuando(x)),seguro=(verbos&&/,\s/.test(t))||pc||(l.length>2&&cortos&&(!l.some(verbo)||(l.length>3&&!verbo(l[0]))));
   if(!seguro){const v=verbo(l[0])&&!l.slice(1).some(verbo)&&l[0].replace(ENTRA,'').match(/^(\S+)\s+\S/);if(v)l=l.map((x,i)=>i?v[1]+' '+x:x);else if(!cortos&&l.some(x=>pal(x)>8))return null}
   return{l:l.map(mayus),seguro}}
 /** Reparte el texto. «junta» y «separa»: líneas en las que la persona ha corregido la propuesta. */
