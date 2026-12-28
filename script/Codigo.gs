@@ -1,10 +1,12 @@
 /**
- * Cosas sueltas: une la hoja de cálculo privada con la aplicación (página en GitHub).
+ * Notas y tareas (antes «Cosas sueltas»): une la hoja de cálculo privada con la aplicación (página en GitHub).
  * Script vinculado a la hoja: solo puede tocar esa hoja (permiso spreadsheets.currentonly).
  * POST con la clave personal: leer y guardar. GET: no devuelve ningún dato.
  */
 const PAGINA = 'https://salvagzpr.github.io/cosas-sueltas/';
-const COSAS = { id: 'ID', n: 'Qué hay que hacer', quien: 'Quién me puede ayudar', nota: 'Notas', url: 'Enlace', est: 'Estado', sitio: 'Dónde está ahora', foto: 'Foto', tela: 'Tela', alta: 'Fecha de alta', fin: 'Fecha de cierre', mod: 'Último cambio' };
+const COSAS = { id: 'ID', n: 'Qué hay que hacer', quien: 'Quién me puede ayudar', nota: 'Notas', url: 'Enlace', est: 'Estado', sitio: 'Dónde está ahora', foto: 'Foto', tela: 'Tela', alta: 'Fecha de alta', fin: 'Fecha de cierre', mod: 'Último cambio', tipo: 'Tipo', cuando: 'Fecha y hora' };
+/** Columnas posteriores a la primera instalación: si faltan, se añaden al final sin tocar las demás. */
+const NUEVAS = ['tipo', 'cuando'];
 const HOJA = 'Cosas', FOTOS = 'Fotos', TIT_FOTOS = ['ID', 'Parte', 'Datos'];
 const MAX_PARTES = 12, MAX_TROZO = 45000;
 
@@ -26,7 +28,14 @@ function verEnlace() {
 
 const hoja_ = n => SpreadsheetApp.getActive().getSheetByName(n), IDOK = /^[\w-]{1,60}$/;
 /** Posición de cada campo según la cabecera: las columnas se pueden mover, no renombrar. */
-function pos_(h) { const c = h.getRange(1, 1, 1, h.getLastColumn()).getDisplayValues()[0], r = {}; Object.keys(COSAS).forEach(k => { const i = c.indexOf(COSAS[k]); if (i < 0) throw new Error('Falta la columna ' + COSAS[k]); r[k] = i; }); return r; }
+function pos_(h) { const c = h.getRange(1, 1, 1, h.getLastColumn()).getDisplayValues()[0], r = {}; Object.keys(COSAS).forEach(k => { 
+  let i = c.indexOf(COSAS[k]);
+  if (i < 0) {
+    if (NUEVAS.indexOf(k) < 0) throw new Error('Falta la columna ' + COSAS[k]);
+    i = c.push(COSAS[k]) - 1; if (i >= h.getMaxColumns()) h.insertColumnsAfter(h.getMaxColumns(), 1);
+    h.getRange(1, i + 1, h.getMaxRows(), 1).setNumberFormat('@'); h.getRange(1, i + 1).setValue(COSAS[k]).setFontWeight('bold');
+  }
+  r[k] = i; }); return r; }
 const limpio_ = v => String(v).replace(/^'(?=[=+\-@'])/, '');
 const seguro_ = v => { v = String(v === undefined || v === null ? '' : v).slice(0, 20000); return /^[=+\-@']/.test(v) ? "'" + v : v; };
 function lee_() {
