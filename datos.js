@@ -45,8 +45,8 @@ return{hay:()=>!!E,
   async limpia(guardadas=[]){const usa=new Set([...Object.values(D).map(d=>d.foto),...colaF,...guardadas]);if(!Object.keys(D).length)return;for(const k of await idb('readonly',s=>s.getAllKeys()))if(!usa.has(k))await idb('readwrite',s=>s.delete(k))},
   async copia(){const fotos={};for(const d of Object.values(D))if(d.foto){const v=await foto(d.foto);if(v)fotos[d.foto]=v}return{aplicacion:'cosas-sueltas',fecha:new Date().toISOString(),cosas:Object.values(D),fotos}},
   // Recuperar una copia añade lo que falta y no pisa lo que ya está.
-  async recupera(c){if(c?.aplicacion!='cosas-sueltas'||!Array.isArray(c.cosas))throw Error('Ese archivo no es una copia de Cosas sueltas.');let n=0;
-    for(const d of c.cosas){if(!d||!/^[\w-]{1,60}$/.test(d.id)||!d.n||D[d.id])continue;const x={};for(const k of['id','n','quien','nota','url','est','sitio','foto','tela','alta','fin'])if(d[k])x[k]=String(d[k]);
+  async recupera(c){if(c?.aplicacion!='cosas-sueltas'||!Array.isArray(c.cosas))throw Error('Ese archivo no es una copia de Notas y tareas.');let n=0;
+    for(const d of c.cosas){if(!d||!/^[\w-]{1,60}$/.test(d.id)||!d.n||D[d.id])continue;const x={};for(const k of['id','n','quien','nota','url','est','sitio','foto','tela','alta','fin','tipo','cuando'])if(d[k])x[k]=String(d[k]);
       const v=c.fotos?.[x.foto];if(x.foto&&/^[\w-]{1,60}$/.test(x.foto)&&FOTO.test(v||'')){await fPon(x.foto,v);this.subeFoto(x.foto)}else delete x.foto;pon(x);n++}return n}}
 })();
 addEventListener('online',()=>DATOS.envia());

@@ -1,6 +1,6 @@
-# Cosas sueltas
+# Notas y tareas
 
-Aplicación personal para apuntar las cosas por hacer que no caben en ningún otro sitio, con foto y con quién puede ayudar.
+Aplicación personal de notas y tareas, en un mural con dibujos y fotos. Antes se llamaba «Cosas sueltas».
 
 - Aplicación: https://salvagzpr.github.io/cosas-sueltas/
 - Este repositorio contiene solo código y documentación. Los datos se guardan en el dispositivo y, si se conecta, en una hoja de cálculo privada.

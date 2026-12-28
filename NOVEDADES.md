@@ -1,5 +1,15 @@
 # Novedades
 
+## 28/12/2026 · Notas y tareas, con diseño nuevo
+- Nombre nuevo, «Notas y tareas», y diseño nuevo: un mural de piezas de color, con un dibujo relacionado con cada texto. Adiós a la costura.
+- Notas y tareas van separadas. Las tareas se marcan como hechas desde el propio mural.
+- Al pegar o compartir se quitan la fecha, la hora y el nombre de WhatsApp, las firmas y el rastreo de los enlaces. Se ve qué se ha quitado y se puede recuperar.
+- Varias cosas en una línea, separadas por comas, se guardan por separado. Si no está claro, se ofrece.
+- Si escribe «mañana a las 10», la fecha se pone sola.
+- Calendario: abre el evento ya escrito en Google Calendar.
+- WhatsApp: abre la conversación con el mensaje escrito.
+- «Pasar» lleva la anotación a la hoja de Wishlist, Sitios y recetas, Garaje o Mis aplicaciones. Libros y películas abren Goodreads y Letterboxd.
+
 ## 28/12/2026 · El enlace personal conecta siempre
 - Si la aplicación ya estaba abierta, abrir el enlace personal no la conectaba ni avisaba. Ahora conecta y lo dice.
 - Si está abierta en dos ventanas, se enteran las dos. Un enlace incompleto da un aviso.
