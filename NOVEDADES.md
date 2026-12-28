@@ -1,5 +1,9 @@
 # Novedades
 
+## 28/12/2026 · El enlace personal conecta siempre
+- Si la aplicación ya estaba abierta, abrir el enlace personal no la conectaba ni avisaba. Ahora conecta y lo dice.
+- Si está abierta en dos ventanas, se enteran las dos. Un enlace incompleto da un aviso.
+
 ## 27/12/2026 · Primera versión
 - Anotar con un toque: texto y, si se quiere, foto de la cámara o de la galería y quién puede ayudar.
 - Pegar una lista entera, también mensajes copiados de WhatsApp: cada línea o mensaje es una cosa.

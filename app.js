@@ -93,7 +93,7 @@ const llanoT=d=>[d.n,d.nota,d.url].filter(Boolean).join('\n');
 async function manda(d){const t=llanoT(d);if(!navigator.share)return copiaT(t);try{await navigator.share({text:t})}catch(e){if(e.name!='AbortError')copiaT(t)}}
 
 // ---------- opciones ----------
-function opciones(){const con=DATOS.hay(),p=DATOS.pendientes();
+function opciones(){DATOS.relee();const con=DATOS.hay(),p=DATOS.pendientes();
   const pega=`<label>Enlace personal<input id="ep" autocomplete="off" placeholder="https://…#enlace=…"></label><button class="bot" id="ec">Conectar</button>`;
   abre(`<h2>Opciones</h2><p>${con?p?`Conectada a su hoja. ${p==1?'Queda un cambio':`Quedan ${p} cambios`} por enviar.`:'Conectada a su hoja. Todo está enviado.':'La hoja todavía no está conectada: todo se guarda solo en este dispositivo. Al conectarla, lo que ya tenga aquí sube entero.'}</p>${con?'':pega}
 <h3>Copia de seguridad</h3><p>Un archivo con todas las cosas y sus fotos. Al recuperarla se añade lo que falte, sin tocar lo demás.</p><div class="fil"><button class="bot" id="cg">Guardar una copia</button><button class="bot" id="cr">Recuperar una copia</button></div>
@@ -111,9 +111,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 $('#q').oninput=pinta;$('.su').onclick=()=>{const c=$('#cae');c.classList.remove('tira');void c.offsetWidth;c.classList.add('tira')};
 let an=innerWidth;addEventListener('resize',()=>{if(innerWidth!=an){an=innerWidth;if(!dlg.open)pinta()}});
 DATOS.al(t=>{const a=$('#aviso');a.hidden=!t;a.innerHTML=t=='clave'?'El enlace personal ha dejado de valer. Lo nuevo sigue guardado aquí. <button data-op>Poner el nuevo</button>':H(t)});
-const refresca=async()=>{await DATOS.trae();if(!dlg.open)pinta()};document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresca()});
-(async()=>{pinta();const p=new URLSearchParams(location.search);if(p.size)history.replaceState(null,'','./');
+// El enlace personal puede llegar al cargar la página o con la aplicación ya abierta: en ese caso solo cambia lo que va tras #, sin recarga.
+function recogeEnlace(){if(!location.hash.startsWith('#enlace='))return false;const ok=DATOS.conecta(location.hash);history.replaceState(history.state,'',location.pathname+location.search);if(!ok)dice('Ese enlace personal no es válido o está incompleto. Cópielo entero.');return ok}
+const conectada=async()=>{if(dlg.open&&$('#ec'))cierra();await DATOS.trae();if(!dlg.open)pinta();if($('#aviso').hidden)dice('Hoja conectada')};
+addEventListener('hashchange',()=>{if(recogeEnlace())conectada()});addEventListener('storage',e=>{if(e.key=='cs-enlace'&&DATOS.relee())conectada()});
+const refresca=async()=>{DATOS.relee();await DATOS.trae();if(!dlg.open)pinta()};document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresca()});
+(async()=>{const nueva=recogeEnlace();pinta();const p=new URLSearchParams(location.search);if(p.size)history.replaceState(null,'','./');
   if(p.has('compartido'))try{const c=await caches.open('compartido'),r=await c.match('texto');if(r){const j=await r.json(),i=await c.match('foto');await c.delete('texto');await c.delete('foto');const u=j.url&&!(j.text||'').includes(j.url)?j.url:'';sinGuardar={t:[j.text||j.title,u].filter(Boolean).join('\n'),f:i?await reduce(await i.blob()).catch(()=>''):''};anota()}}catch{dice('No se ha podido recibir lo compartido. Pruebe a copiarlo y pegarlo.')}
   else if(p.has('anota'))anota();
-  await DATOS.limpia().catch(()=>{});await refresca()})();
+  await DATOS.limpia().catch(()=>{});await refresca();if(nueva&&$('#aviso').hidden)dice('Hoja conectada')})();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});

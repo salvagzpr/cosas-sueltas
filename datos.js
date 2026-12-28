@@ -28,7 +28,9 @@ async function envia(){clearTimeout(temp);if(enviando||!E)return;enviando=true;l
 const recibe=r=>{D=Object.fromEntries(r.map(x=>[x.id,x]));for(const[i,d]of Object.entries(cola))if(d)D[i]=d;else delete D[i];P('cs-cosas',D)};
 const pon=d=>{cambios++;d={...d,id:String(d.id),mod:new Date().toISOString()};for(const k in d)if(d[k]==='')delete d[k];D[d.id]=d;cola[d.id]=d;
   const ok=guarda();luego(700);return ok};
-return{hay:()=>!!E,todas:()=>Object.values(D),una:id=>D[id],pon,pendientes:pend,foto,al(f){avisa=f},
+return{hay:()=>!!E,
+  // Otra ventana de la aplicación puede haber conectado la hoja: se vuelve a leer lo guardado. Dice si acaba de conectarse.
+  relee(){if(E)return false;E=G('cs-enlace');return!!E},todas:()=>Object.values(D),una:id=>D[id],pon,pendientes:pend,foto,al(f){avisa=f},
   quita(id){cambios++;delete D[id];cola[id]=null;guarda();luego(700)},
   async ponFoto(v,id){id??='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);await fPon(id,v);return id},
   // La foto entra en la cola al quedar unida a una cosa, no antes: así no suben fotos descartadas.
@@ -47,5 +49,4 @@ return{hay:()=>!!E,todas:()=>Object.values(D),una:id=>D[id],pon,pendientes:pend,
     for(const d of c.cosas){if(!d||!/^[\w-]{1,60}$/.test(d.id)||!d.n||D[d.id])continue;const x={};for(const k of['id','n','quien','nota','url','est','sitio','foto','tela','alta','fin'])if(d[k])x[k]=String(d[k]);
       const v=c.fotos?.[x.foto];if(x.foto&&/^[\w-]{1,60}$/.test(x.foto)&&FOTO.test(v||'')){await fPon(x.foto,v);this.subeFoto(x.foto)}else delete x.foto;pon(x);n++}return n}}
 })();
-if(location.hash.startsWith('#enlace=')){DATOS.conecta(location.hash);history.replaceState(null,'',location.pathname+location.search)}
 addEventListener('online',()=>DATOS.envia());

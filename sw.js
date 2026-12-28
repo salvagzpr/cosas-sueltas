@@ -1,6 +1,6 @@
 // Instalación, uso sin cobertura y recepción de lo compartido. Primero la red; si falla, la copia guardada.
 // V debe ser igual al ?v= de index.html: así, sin cobertura, no se mezclan versiones.
-const V=1,C='cs-'+V,FIJOS=['./','index.html','manifest.json','icono.svg','icono-192.png','letras/sansita.woff2','letras/overlock-400.woff2','letras/overlock-700.woff2','letras/overlock-900.woff2',...['estilo.css','texto.js','telas.js','datos.js','app.js'].map(f=>f+'?v='+V)];
+const V=2,C='cs-'+V,FIJOS=['./','index.html','manifest.json','icono.svg','icono-192.png','letras/sansita.woff2','letras/overlock-400.woff2','letras/overlock-700.woff2','letras/overlock-900.woff2',...['estilo.css','texto.js','telas.js','datos.js','app.js'].map(f=>f+'?v='+V)];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FIJOS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(k=>k.startsWith('cs-')&&k!=C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 // Lo compartido llega por POST: se queda en el dispositivo y la página lo recoge. No pasa por ningún servidor.
