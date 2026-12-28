@@ -1,8 +1,8 @@
 # Conectar la hoja
 
-Estado el 27/12/2026: **a medias**. Hechos los pasos 1 a 3: la hoja «Cosas sueltas» está en el Google Drive personal, con el código y el manifiesto guardados, sin ejecutar ni implementar. Faltan del 4 al 8. Mientras tanto, la aplicación funciona y guarda en el dispositivo. Al conectar la hoja, sube todo lo anotado.
+Estado el 28/12/2026: **conectada**. Salvador autorizó el permiso, limitado a esta hoja. Hay una sola implementación: para cambiar el script, publicar una versión nueva sobre ella. Comprobado en Chrome con datos de prueba, ya borrados: una cosa con foto sube, vuelve de la hoja idéntica y se borra. Salvador indica que también lo ha abierto en el móvil; no comprobado por Claude.
 
-Solo Salvador puede hacer los pasos 4 y 5, porque Google pide autorizar permisos. Cuenta: la personal.
+Lo que sigue sirve para repetir la instalación. Solo Salvador puede dar la autorización del paso 4 y abrir el enlace personal. Cuenta: la personal.
 
 1. Crear una hoja de cálculo nueva, «Cosas sueltas», y abrir Extensiones > Apps Script.
 2. Sustituir el contenido de `Código.gs` por el de [script/Codigo.gs](../script/Codigo.gs).
@@ -15,4 +15,4 @@ Solo Salvador puede hacer los pasos 4 y 5, porque Google pide autorizar permisos
 
 El enlace personal y la dirección no se escriben en este repositorio.
 
-Comprobación: anotar algo con foto y ver la fila en «Cosas» y los trozos en «Fotos». Después, cambiar aquí el estado.
+Comprobación: anotar algo con foto y ver la fila en «Cosas» y los trozos en «Fotos».

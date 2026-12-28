@@ -1,9 +1,10 @@
 # Pendientes (punto de retorno)
 
-Actualizado el 27/12/2026.
+Actualizado el 28/12/2026.
 
 ## Siguiente paso
-- [ ] Conectar la hoja: [instalar-la-hoja.md](instalar-la-hoja.md). La hoja y el código ya están; faltan los pasos 4 a 8, que necesitan la autorización de Salvador.
+- [x] Conectar la hoja: hecho el 28/12/2026. Ver [instalar-la-hoja.md](instalar-la-hoja.md).
+- [ ] Pasar lo que haya en la conversación de WhatsApp, pegando la lista entera.
 
 ## Por decidir (Salvador)
 - Nombre definitivo.
