@@ -4,9 +4,9 @@
  * POST con la clave personal: leer y guardar. GET: no devuelve ningún dato.
  */
 const PAGINA = 'https://salvagzpr.github.io/cosas-sueltas/';
-const COSAS = { id: 'ID', n: 'Qué hay que hacer', quien: 'Quién me puede ayudar', nota: 'Notas', url: 'Enlace', est: 'Estado', sitio: 'Dónde está ahora', foto: 'Foto', tela: 'Tela', alta: 'Fecha de alta', fin: 'Fecha de cierre', mod: 'Último cambio', tipo: 'Tipo', cuando: 'Fecha y hora' };
+const COSAS = { id: 'ID', n: 'Qué hay que hacer', quien: 'Quién me puede ayudar', nota: 'Notas', url: 'Enlace', est: 'Estado', sitio: 'Dónde está ahora', foto: 'Foto', tela: 'Tela', alta: 'Fecha de alta', fin: 'Fecha de cierre', mod: 'Último cambio', tipo: 'Tipo', cuando: 'Fecha y hora', orden: 'Orden', tam: 'Tamaño' };
 /** Columnas posteriores a la primera instalación: si faltan, se añaden al final sin tocar las demás. */
-const NUEVAS = ['tipo', 'cuando'];
+const NUEVAS = ['tipo', 'cuando', 'orden', 'tam'];
 const HOJA = 'Cosas', FOTOS = 'Fotos', TIT_FOTOS = ['ID', 'Parte', 'Datos'];
 const MAX_PARTES = 12, MAX_TROZO = 45000;
 
