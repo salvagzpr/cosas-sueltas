@@ -1,5 +1,8 @@
 # Novedades
 
+## 28/12/2026 · Logo nuevo sin desinstalar
+- El logo del móvil cambia por pasos hasta llegar al nuevo. Durante unos días puede verse una mezcla del antiguo y el nuevo.
+
 ## 28/12/2026 · Mural organizable y dibujos más acertados
 - «Organizar», o mantener pulsada una pieza: subir, bajar, poner la primera o la última, o arrastrarla.
 - Cada pieza se reduce a una tira o se amplía a todo el ancho. La flecha de su esquina la reduce y la devuelve con un toque.
