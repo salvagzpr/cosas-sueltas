@@ -6,15 +6,16 @@
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#17173a">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icono.svg?v=3"><link rel="apple-touch-icon" href="icono-192.png?v=3">
 <link rel="preload" href="letras/titulo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=4">
+<link rel="stylesheet" href="estilo.css?v=5">
 </head><body data-v="todo">
 <header id="cab"><svg id="cielo" viewBox="0 0 400 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle id="astro" r="34"/><path class="c1" d="M-20 170V118L60 62l58 52 46-34 80 90z"/><path class="c2" d="M150 170c0-60 100-60 100 0z"/><path class="c3" d="M228 170V96h64v74zM292 170v-44h50v44z"/><path class="c4" d="M342 170V78l70-30v122z"/><path class="c5" d="M240 108h12v14h-12zM266 108h12v14h-12zM240 134h12v14h-12zM306 140h20v30h-20z"/></svg>
 <h1>Notas<br>y tareas</h1><p id="hoy"></p><button id="op" aria-label="Opciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h9M18 6h3M3 12h3M12 12h9M3 18h11M20 18h1"/><path d="M13 3h4v6h-4zM7 9h4v6H7zM15 15h4v6h-4z"/></svg></button></header>
 <div id="aviso" hidden></div>
-<main><div id="busca" hidden><input id="q" type="search" placeholder="Buscar" aria-label="Buscar en todo"></div><div id="gente"></div><div id="v"></div></main>
+<main><div id="busca" hidden><input id="q" type="search" placeholder="Buscar" aria-label="Buscar en todo"><button id="org">Organizar</button></div><div id="gente"></div><div id="v"></div></main>
 <nav><button data-v="todo"><b></b><span>Todo</span></button><button data-v="tareas"><b></b><span>Tareas</span></button><button data-v="notas"><b></b><span>Notas</span></button><button data-v="archivo"><b></b><span>Archivo</span></button>
 <button id="mas" aria-label="Anotar"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 7v26M7 20h26"/></svg></button></nav>
+<div id="barra" role="toolbar" aria-label="Organizar el mural" hidden></div>
 <dialog id="dlg"><div id="dc"></div></dialog><div id="msg" role="status" popover="manual"></div>
 <input id="cam" type="file" accept="image/*" capture="environment" hidden><input id="gal" type="file" accept="image/*" hidden><input id="cop" type="file" accept=".json,application/json" hidden>
-<script src="texto.js?v=4"></script><script src="dibujos.js?v=4"></script><script src="datos.js?v=4"></script><script src="traspaso.js?v=4"></script><script src="app.js?v=4"></script>
+<script src="texto.js?v=5"></script><script src="galeria.js?v=5"></script><script src="dibujos.js?v=5"></script><script src="datos.js?v=5"></script><script src="traspaso.js?v=5"></script><script src="app.js?v=5"></script>
 </body></html>

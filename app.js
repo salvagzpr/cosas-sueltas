@@ -4,8 +4,12 @@ const hoy=()=>{const d=new Date;return new Date(d-d.getTimezoneOffset()*6e4).toI
 const nuevoId=(t,i)=>'c'+t.toString(36)+(46655-i).toString(36)+Math.random().toString(36).slice(2,7),QUIETO=matchMedia('(prefers-reduced-motion:reduce)'),espera=t=>new Promise(s=>setTimeout(s,t));
 let vista='todo',persona='',abierta='',nuevas=new Set;
 const viva=d=>(d.est||'Por hacer')=='Por hacer',tipo=d=>d.tipo||TEXTO.tipoDe(d.n,d.nota),esNota=d=>tipo(d)=='Nota';
-// Primero lo que tiene fecha, por orden; después, lo último anotado.
-const vivas=()=>DATOS.todas().filter(viva).sort((a,b)=>(a.cuando||'9').localeCompare(b.cuando||'9')||(b.alta||'').localeCompare(a.alta||'')||b.id.localeCompare(a.id));
+// Altura de cada pieza en el mural, de mayor a menor: la que se le haya dado a mano («Orden») o, si no, primero lo que tiene fecha y después lo último anotado.
+const BASE=179e10,altura=d=>{if(d.orden&&!isNaN(d.orden))return+d.orden;if(d.cuando)return 1e12-(+new Date(d.cuando.length>10?d.cuando:d.cuando+'T00:00')-BASE)/1e3;const m=/^c([0-9a-z]{8})([0-9a-z]{3})/.exec(d.id);return m?parseInt(m[1],36)-BASE+parseInt(m[2],36)/46656:(+new Date(d.alta||0)||BASE-1e10)-BASE};
+const vivas=()=>DATOS.todas().filter(viva).map(d=>[altura(d),d]).sort((a,b)=>b[0]-a[0]||b[1].id.localeCompare(a[1].id)).map(x=>x[1]);
+/** Pone una pieza justo encima o debajo de otra. Solo cambia la que se mueve, salvo que no quepa un número entre sus vecinas: entonces se reparten también las más próximas. */
+function coloca(id,ref,debajo){const l=vivas().filter(d=>d.id!=id),i=l.findIndex(d=>d.id==ref)+(debajo?1:0);l.splice(i,0,DATOS.una(id));let a=i,z=i;const n=l.length;for(;;){const lo=z<n-1?altura(l[z+1]):null,hi=a>0?altura(l[a-1]):null,c=z-a+1,H1=hi??(lo??0)+1000*(c+1),L1=lo??H1-1000*(c+1),p=(H1-L1)/(c+1);
+  if(p>.002||(a==0&&z==n-1)){for(let k=a;k<=z;k++){const v=String(+(H1-p*(k-a+1)).toFixed(3));if(l[k].orden!=v)guarda({...l[k],orden:v})}return}if(a>0)a--;if(z<n-1)z++}}
 const de=v=>v=='archivo'?DATOS.todas().filter(d=>!viva(d)).sort((a,b)=>(b.fin||'').localeCompare(a.fin||'')):vivas().filter(d=>v=='todo'||esNota(d)==(v=='notas'));
 const guarda=d=>{if(!DATOS.pon(d))dice('Este navegador no deja guardar más. Haga una copia desde Opciones.')};
 const dias=c=>Math.round((new Date(c.slice(0,10)+'T12:00')-new Date(TEXTO.isoD(new Date)+'T12:00'))/864e5);
@@ -18,7 +22,7 @@ const dlg=$('#dlg');let alCerrar;
 const abre=(h,clase='',al)=>{alCerrar?.();alCerrar=al;dlg.className=clase;$('#dc').innerHTML=h;$('#dc').scrollTop=0;if(!dlg.open){dlg.showModal();history.pushState({d:1},'')}};
 const cierra=()=>dlg.open&&(history.state?.d?history.back():fuera());
 const fuera=()=>{if(!dlg.open)return;const f=alCerrar;alCerrar=null;f?.();dlg.close();abierta='';pinta()};
-addEventListener('popstate',fuera);dlg.addEventListener('cancel',e=>{e.preventDefault();cierra()});dlg.addEventListener('click',e=>{if(e.target==dlg||e.target.closest('[data-x]'))cierra()});
+addEventListener('popstate',()=>dlg.open?fuera():saleOrg());dlg.addEventListener('cancel',e=>{e.preventDefault();cierra()});dlg.addEventListener('click',e=>{if(e.target==dlg||e.target.closest('[data-x]'))cierra()});
 
 // ---------- fotos ----------
 let alElegir;for(const i of['cam','gal'])$('#'+i).onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)try{alElegir?.(await reduce(f))}catch{dice('No se ha podido leer esa foto. Pruebe con otra.')}};
@@ -32,26 +36,50 @@ const fotos=e=>$$('img[data-f]',e).forEach(i=>vista1.observe(i));
 // ---------- mural ----------
 const TIC='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 21l8 8 15-18"/></svg>';
 const tam=t=>{const n=t.length,l=Math.max(...t.split(/\s+/).map(x=>x.length));return n<=16&&l<=9?'t1':n<=34&&l<=12?'t2':n<=70?'t3':'t4'};
-const pieza=(d,ancho,alto)=>{const n=DIBUJOS.h(d.id),nota=esNota(d);return`<article class="pz ${nota?'nota':'tarea'} ${d.foto?'con':''} ${nuevas.has(d.id)?'nue':''}" data-pz="${H(d.id)}" style="${DIBUJOS.estilo(d)};flex:${ancho} 1 0;min-height:${alto}px;--e:${1+(n%5)/12};--x:${(n>>>4)%3*9-6}%">
-<button class="ab" data-id="${H(d.id)}"><span class="fig">${d.foto?`<img data-f="${H(d.foto)}" alt="">`:DIBUJOS.de(d)}</span><span class="tx1">${d.cuando?`<em class="cu ${pasada(d.cuando)?'ya':''}">${H(cuandoT(d.cuando))}</em>`:''}<strong class="${tam(d.n)}" lang="es">${H(d.n)}</strong>${nota&&d.nota?`<span class="cu2" lang="es">${H(d.nota)}</span>`:''}${d.quien?`<em class="qu">${H(d.quien)}</em>`:''}</span></button>${nota?'':`<button class="tic" data-tic="${H(d.id)}" aria-label="Marcar como hecha: ${H(d.n)}">${TIC}</button>`}</article>`};
+const pieza=(d,ancho,alto)=>{const n=DIBUJOS.h(d.id),nota=esNota(d);return`<article class="pz ${nota?'nota':'tarea'} ${d.tam||''} ${org==d.id?'sel':''} ${d.foto?'con':''} ${nuevas.has(d.id)?'nue':''}" data-pz="${H(d.id)}" style="${DIBUJOS.estilo(d)};flex:${(ancho*10).toFixed(2)} 1 0;min-height:${alto}px;--e:${1+(n%4)/16};--x:${(n>>>4)%3*7+1}%">
+<button class="ab" data-id="${H(d.id)}"><span class="fig">${d.foto?`<img data-f="${H(d.foto)}" alt="">`:DIBUJOS.de(d)}</span><span class="tx1">${d.cuando?`<em class="cu ${pasada(d.cuando)?'ya':''}">${H(cuandoT(d.cuando))}</em>`:''}<strong class="${tam(d.n)}" lang="es">${H(d.n)}</strong>${(nota||d.tam=='grande')&&d.nota?`<span class="cu2" lang="es">${H(d.nota)}</span>`:''}${d.quien?`<em class="qu">${H(d.quien)}</em>`:''}</span></button>${nota?'':`<button class="tic" data-tic="${H(d.id)}" aria-label="Marcar como hecha: ${H(d.n)}">${TIC}</button>`}<button class="plg" data-plg="${H(d.id)}" aria-label="${d.tam=='mini'?'Ampliar':'Reducir'}: ${H(d.n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d.tam=='mini'?'M5 9l7 7 7-7':'M5 15l7-7 7 7'}"/></svg></button></article>`};
 // Reparte las piezas en filas desiguales y sin huecos, sin alterar el orden.
-const mural=l=>{DIBUJOS.reparte(l);const W=$('#v').clientWidth||360,k=Math.max(2,Math.round(W/215)),o=[];let i=0;while(i<l.length){const f=[];let s=0;while(i<l.length&&s<k){const d=l[i],n=DIBUJOS.h(d.id),largo=d.n.length>62||(esNota(d)&&(d.nota||'').length>110)||d.n.split(/\s+/).some(x=>x.length>16),p=largo||n%9==0?2:1;if(f.length&&s+p>k)break;f.push([d,p*(.84+(n>>>8)%34/100)]);s+=p;i++}
-  const n=DIBUJOS.h(f[0][0].id),alto=(f.some(x=>x[0].foto)?258:206)+(n>>>5)%44-(f.length==1&&!f[0][0].foto?30:0);o.push(`<div class="fila">${f.map(([d,a])=>pieza(d,a,alto)).join('')}</div>`)}return`<div class="mural">${o.join('')}</div>`};
+const mural=l=>{DIBUJOS.reparte(l);const W=$('#v').clientWidth||360,k=Math.max(2,Math.round(W/215)),o=[];let i=0;while(i<l.length){const f=[];let s=0;const T=l[i].tam||'';while(i<l.length&&s<k&&(l[i].tam||'')==T){const d=l[i],n=DIBUJOS.h(d.id),largo=d.n.length>62||(esNota(d)&&(d.nota||'').length>110)||d.n.split(/\s+/).some(x=>x.length>16),p=T=='grande'?k:T=='mini'?1:largo||n%9==0?2:1;if(f.length&&s+p>k)break;f.push([d,T=='mini'?1:p*(.84+(n>>>8)%34/100)]);s+=p;i++}
+  const n=DIBUJOS.h(f[0][0].id),alto=T=='mini'?58:T=='grande'?380:(f.some(x=>x[0].foto)?258:206)+(n>>>5)%44-(f.length==1&&!f[0][0].foto?30:0);o.push(`<div class="fila">${f.map(([d,a])=>pieza(d,a,alto)).join('')}</div>`)}return`<div class="mural">${o.join('')}</div>`};
 const archivo=l=>{const h=l.filter(d=>d.est!='En otro sitio'),g=new Map;for(const d of l)if(d.est=='En otro sitio'){const s=d.sitio||'Otro sitio';g.set(s,[...(g.get(s)||[]),d])}
   return(h.length?`<h2>Hechas y archivadas</h2><div class="hechas">${h.map(d=>`<button class="par" data-id="${H(d.id)}" style="${DIBUJOS.estilo(d)}">${d.foto?`<img data-f="${H(d.foto)}" alt="">`:DIBUJOS.de(d)}<strong lang="es">${H(d.n)}</strong><i>${TIC}</i></button>`).join('')}</div>`:'')
   +(g.size?'<h2>En otra aplicación</h2>':'')+[...g].map(([s,l])=>`<section class="otra"><h3>${H(s)}</h3>${l.map(d=>`<button data-id="${H(d.id)}" style="${DIBUJOS.estilo(d)}">${DIBUJOS.de(d)}<span>${H(d.n)}</span></button>`).join('')}</section>`).join('')};
 const vacio={todo:['El mural está en blanco','Toque + para anotar algo o para pegar de golpe la lista que tenga en WhatsApp.'],tareas:['Ninguna tarea pendiente','Lo que haya que hacer aparece aquí, con un círculo para marcarlo.'],notas:['Ninguna nota','Aquí va lo que quiere recordar, pero no hay que hacer.'],archivo:['El archivo está vacío','Aquí llega lo hecho y lo que pase a otra aplicación.']};
 function pinta(){
   document.body.dataset.v=vista;for(const v in vacio){const b=$(`nav [data-v=${v}]`);$('b',b).textContent=de(v).length;b.setAttribute('aria-current',v==vista?'page':'false')}
-  const todo=DATOS.todas(),q=TEXTO.llano($('#q').value);$('#busca').hidden=todo.length<7&&!q;let l=de(vista);
+  const todo=DATOS.todas(),q=TEXTO.llano($('#q').value);$('#q').hidden=todo.length<7&&!q;$('#org').hidden=!!q||vista=='archivo'||de(vista).length<2;$('#busca').hidden=$('#q').hidden&&$('#org').hidden;let l=de(vista);
   const g=new Map;if(vista!='archivo')for(const d of l)if(d.quien){const k=TEXTO.llano(d.quien);g.set(k,[d.quien,(g.get(k)?.[1]||0)+1])}if(!g.has(persona))persona='';
   $('#gente').innerHTML=g.size&&!q?[...g].sort((a,b)=>b[1][1]-a[1][1]).map(([k,[t,c]])=>`<button data-p="${H(k)}" aria-pressed="${k==persona}">${H(t)}${c>1?` <b>${c}</b>`:''}</button>`).join(''):'';
-  if(persona)l=l.filter(d=>TEXTO.llano(d.quien)==persona);
+  if(persona)l=l.filter(d=>TEXTO.llano(d.quien)==persona);if(org&&!l.some(d=>d.id==org))org=l[0]?.id||'';enVista=q||vista=='archivo'?[]:l.map(d=>d.id);
   const v=$('#v');if(q){l=todo.filter(d=>TEXTO.llano([d.n,d.nota,d.quien,d.sitio].join(' ')).includes(q)).sort((a,b)=>viva(b)-viva(a)||(b.alta||'').localeCompare(a.alta||''));const a=l.filter(viva),b=l.filter(d=>!viva(d));v.innerHTML=l.length?(a.length?mural(a):'')+(b.length?archivo(b):''):`<div class="vac"><p>No hay nada con «${H($('#q').value)}».</p></div>`}
   else v.innerHTML=!l.length?`<div class="vac"><div class="mues" aria-hidden="true">${['idea','llamada','luz','planta','coche','musica'].map(k=>`<i style="${DIBUJOS.vars(k)}">${DIBUJOS.svg(k)}</i>`).join('')}</div><h2>${vacio[vista][0]}</h2><p>${vacio[vista][1]}</p></div>`:vista=='archivo'?archivo(l):mural(l);
   const s=vista!='archivo'&&!q?todo.filter(d=>viva(d)&&TEXTO.sucia(d)):[];if(s.length)v.insertAdjacentHTML('afterbegin',`<p class="solo">${s.length==1?'Hay una anotación':`Hay ${s.length} anotaciones`} con la fecha, la hora y el nombre de WhatsApp. <button data-limpia>Quitarlos</button></p>`);
   if(!DATOS.hay()&&vista!='archivo'&&todo.length)v.insertAdjacentHTML('beforeend','<p class="solo">Por ahora todo se guarda solo en este dispositivo. <button data-op>Conectar la hoja</button></p>');
-  fotos(v);nuevas.clear();cielo()}
+  fotos(v);nuevas.clear();cielo();barra()}
+
+// ---------- organizar ----------
+let org='',organiza=false,enVista=[];
+/** Repinta y desliza cada pieza desde donde estaba, para que se vea qué se ha movido. */
+function desliza(f){const R=()=>new Map($$('#v .pz').map(e=>[e.dataset.pz,e.getBoundingClientRect()])),a=R();f();pinta();if(QUIETO.matches)return;for(const e of $$('#v .pz')){const x=a.get(e.dataset.pz),y=e.getBoundingClientRect();if(!x||(Math.abs(x.top-y.top)<1&&Math.abs(x.left-y.left)<1)||y.top>innerHeight*2)continue;e.animate([{transform:`translate(${x.left-y.left}px,${x.top-y.top}px)`},{transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.9,.3,1)'})}}
+const TAM=['mini','','grande'],TAMT=['Reducida','Normal','Ampliada'],cambiaTam=(id,t)=>desliza(()=>guarda({...DATOS.una(id),tam:t})),aLaVista=()=>{const e=$('.pz.sel');if(!e)return;const r=e.getBoundingClientRect(),b=innerHeight-150;if(r.top<8||r.bottom>b)scrollBy({top:r.top<8||r.height>b?r.top-70:r.bottom-b+20,behavior:QUIETO.matches?'auto':'smooth'})};
+function entra(id){if(organiza||!enVista.length)return;organiza=true;org=id||enVista[0];history.pushState({o:1},'');pinta();aLaVista()}
+function saleOrg(){if(!organiza)return;organiza=false;org='';pinta()}
+function barra(){const b=$('#barra');document.body.classList.toggle('org',organiza);b.hidden=!organiza;$('nav').hidden=organiza;if(!organiza){b.innerHTML='';return}const d=DATOS.una(org),i=enVista.indexOf(org),n=enVista.length,t=TAM.indexOf(d?.tam||''),q=(k,x,p,no)=>`<button data-m="${k}" ${no?'disabled':''}>${ic(p)}${x}</button>`;
+  if(!b.innerHTML)b.innerHTML='<div class="b1"><strong></strong><button id="ls">Listo</button></div><div class="b2"></div>';$('strong',b).textContent=d?d.n:'Toque una pieza';const f=document.activeElement?.dataset?.m;
+  $('.b2',b).innerHTML=d?q('pri','Primera','M5 4h14M12 21V8M6 14l6-6 6 6',i<=0)+q('sub','Subir','M12 20V5M5 12l7-7 7 7',i<=0)+q('baj','Bajar','M12 4v15M5 12l7 7 7-7',i>=n-1)+q('ult','Última','M5 20h14M12 3v13M6 10l6 6 6-6',i>=n-1)+q('men','Reducir','M4 12h16',t<=0)+q('may','Ampliar','M12 4v16M4 12h16',t>=2):'';if(f)$(`[data-m=${f}]`,b)?.focus()}
+function mueve(k){const i=enVista.indexOf(org),n=enVista.length,t=TAM.indexOf(DATOS.una(org).tam||'');desliza(()=>{if(k=='men'||k=='may')guarda({...DATOS.una(org),tam:TAM[t+(k=='may'?1:-1)]});else if(k=='pri')coloca(org,enVista[0]);else if(k=='sub')coloca(org,enVista[i-1]);else if(k=='baj')coloca(org,enVista[i+1],true);else coloca(org,enVista[n-1],true)});aLaVista()}
+// Mantener pulsada una pieza empieza a organizar con ella; la elegida se arrastra con el dedo.
+let pulsa,arr=null,trasPulsar=0;
+document.addEventListener('pointerdown',e=>{const p=e.target.closest?.('#v .pz');if(!p||e.button||!enVista.length)return;const x=e.clientX,y=e.clientY;
+  if(organiza){if(p.dataset.pz==org)arr={p,x,y,s:scrollY,id:e.pointerId,on:false};return}
+  clearTimeout(pulsa);pulsa=setTimeout(()=>{trasPulsar=Date.now();navigator.vibrate?.(20);entra(p.dataset.pz)},480);p._x=x;p._y=y});
+const quitaMarca=()=>$$('.antes,.despues').forEach(x=>x.classList.remove('antes','despues'));
+const sigue=()=>{if(!arr?.on)return;const{p,cx,cy}=arr;if(cy<90)scrollBy(0,-9);else if(cy>innerHeight-190)scrollBy(0,9);p.style.transform=`translate(${cx-arr.x}px,${cy-arr.y+scrollY-arr.s}px) scale(.94)`;const o=document.elementFromPoint(cx,cy)?.closest('#v .pz');quitaMarca();arr.o=null;if(o&&o!=p){const r=o.getBoundingClientRect(),f=o.parentElement.children.length>1&&r.width<innerWidth*.8,de=f?cx>r.left+r.width/2:cy>r.top+r.height/2;arr.o=[o.dataset.pz,de];o.classList.add(de?'despues':'antes');o.classList.toggle('lado',f)}requestAnimationFrame(sigue)};
+document.addEventListener('pointermove',e=>{if(!arr){const p=e.target.closest?.('#v .pz');if(pulsa&&(!p||Math.hypot(e.clientX-p._x,e.clientY-p._y)>9))clearTimeout(pulsa);return}if(e.pointerId!=arr.id)return;arr.cx=e.clientX;arr.cy=e.clientY;if(!arr.on&&Math.hypot(e.clientX-arr.x,e.clientY-arr.y)>9){arr.on=true;arr.p.classList.add('vuela');sigue()}});
+const suelta=e=>{clearTimeout(pulsa);const a=arr;arr=null;if(!a?.on)return;trasPulsar=Date.now();quitaMarca();if(e.type=='pointerup'&&a.o)desliza(()=>coloca(org,a.o[0],a.o[1]));else pinta()};
+document.addEventListener('pointerup',suelta);document.addEventListener('pointercancel',suelta);document.addEventListener('contextmenu',e=>{if(e.target.closest('#v .pz')&&e.pointerType!='mouse')e.preventDefault()});
+function ordenAuto(){const l=DATOS.todas().filter(d=>d.orden||d.tam);l.forEach(d=>guarda({...d,orden:'',tam:''}));cierra();dice('El mural vuelve a su orden',()=>{l.forEach(guarda);pinta()})}
+
 // La cabecera cambia con la hora: posición y color del sol o de la luna.
 function cielo(){const d=new Date,h=d.getHours()+d.getMinutes()/60,m=h<6.5||h>=21?'noche':h<9.5?'alba':h<18?'dia':'ocaso',dn=h>=6.5&&h<21,t=dn?(h-6.5)/14.5:((h+3)%24)/9.5;$('#cab').dataset.h=m;const a=$('#astro');a.setAttribute('cx',150+t*230);a.setAttribute('cy',92-Math.sin(Math.PI*t)*52);
   const l=vivas().filter(x=>x.cuando&&dias(x.cuando)<=0).length;$('#hoy').textContent=d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})+(l?` · ${l==1?'una cosa':l+' cosas'} para hoy`:'')}
@@ -136,7 +164,10 @@ function abreCosa(id){const d=DATOS.una(id);if(!d)return;abierta=id;const e=d.es
   if(!ab)$('#vu').onclick=()=>sale({est:'Por hacer',fin:'',sitio:''},'Vuelve a estar en el mural');
   $('#fc').onclick=()=>elige('cam',foto);$('#fg').onclick=()=>elige('gal',foto);
   if($('#fq'))$('#fq').onclick=()=>{echa();const f=DATOS.una(id).foto;repinta({foto:''});dice('Foto quitada',()=>{const a=DATOS.una(id);if(!a)return;guarda({...a,foto:f});DATOS.subeFoto(f);abierta==id?(alCerrar?.(),alCerrar=null,abreCosa(id)):pinta()})};
-  if($('#te'))$('#te').onclick=()=>{const x=$('#dd');if(x.innerHTML){x.innerHTML='';return}x.innerHTML=`<div class="dibs">${DIBUJOS.lista.map(k=>`<button data-k="${k}" style="${DIBUJOS.vars(k)}" aria-label="${DIBUJOS.nombre(k)}">${DIBUJOS.svg(k)}</button>`).join('')}</div>`;$$('[data-k]',x).forEach(b=>b.onclick=()=>repinta({tela:'dib:'+b.dataset.k}));x.scrollIntoView({block:'nearest'})};
+  if($('#te'))$('#te').onclick=()=>{const x=$('#dd'),d=DATOS.una(id);if(x.innerHTML){x.innerHTML='';return}
+    x.innerHTML=`<label>Buscar un dibujo<input id="dq" type="search" autocomplete="off" placeholder="Perro, banco, montaña…"></label>${/^dib:/.test(d.tela||'')?'<button class="tx" id="da">Volver al automático</button>':''}<div class="dibs"></div>`;
+    const ve=()=>{const q=$('#dq').value,l=q.trim()?DIBUJOS.filtra(q):[...new Set([...DIBUJOS.busca($('#cn').value,$('#no').value),...DIBUJOS.lista])];$('.dibs',x).innerHTML=l.map(k=>`<button data-k="${k}" style="${DIBUJOS.vars(k)}" aria-label="${H(DIBUJOS.nombre(k))}">${DIBUJOS.svg(k)}</button>`).join('')||'<p class="nada">Ningún dibujo con esa palabra.</p>'};
+    $('#dq').oninput=ve;ve();$('.dibs',x).onclick=e=>{const b=e.target.closest('[data-k]');if(b)repinta({tela:'dib:'+b.dataset.k})};if($('#da'))$('#da').onclick=()=>repinta({tela:''});x.scrollIntoView({block:'nearest'})};
   $('#bo').onclick=()=>{echa();const a=DATOS.una(id);DATOS.quita(id);alCerrar=null;cierra();dice('Borrada',()=>{guarda(a);if(a.foto)DATOS.subeFoto(a.foto);pinta()})}}
 // La marca cruza la pieza y esta se pliega.
 async function hecha(id){const antes=DATOS.una(id);if(!antes)return;await espera(30);const b=$(`[data-pz="${CSS.escape(id)}"]`);if(b&&!QUIETO.matches){b.insertAdjacentHTML('beforeend',`<span class="gran">${TIC}</span>`);b.classList.add('va');await espera(720)}
@@ -149,17 +180,18 @@ async function manda(d){const t=llanoT(d);if(!navigator.share)return copiaT(t);t
 function opciones(){DATOS.relee();const con=DATOS.hay(),p=DATOS.pendientes();
   const pega=`<label>Enlace personal<input id="ep" autocomplete="off" placeholder="https://…#enlace=…"></label><button class="bot" id="ec">Conectar</button>`;
   abre(`<h2>Opciones</h2><p>${con?p?`Conectada a su hoja. ${p==1?'Queda un cambio':`Quedan ${p} cambios`} por enviar.`:'Conectada a su hoja. Todo está enviado.':'La hoja todavía no está conectada: todo se guarda solo en este dispositivo. Al conectarla, lo que ya tenga aquí sube entero.'}</p>${con?'':pega}
+${DATOS.todas().some(d=>d.orden||d.tam)?'<h3>Orden del mural</h3><p>Quita el orden y los tamaños que haya puesto a mano: primero lo que tiene fecha y después lo último anotado.</p><button class="bot" id="oa">Volver al orden automático</button>':''}
 <h3>Copia de seguridad</h3><p>Un archivo con todo lo anotado y sus fotos. Al recuperarla se añade lo que falte, sin tocar lo demás.</p><div class="fin2"><button class="bot" id="cg">Guardar una copia</button><button class="bot" id="cr">Recuperar una copia</button></div>
 <h3>Traer lo que tiene en WhatsApp</h3><p>En la conversación con usted mismo, mantenga pulsado un mensaje, elija los demás y toque copiar. Después pegue aquí: cada mensaje será una anotación, sin la fecha, la hora ni el nombre. También puede usar «Compartir» y elegir esta aplicación, si la tiene instalada.</p><button class="bot" id="wa">Pegar una lista</button>
 ${con?`<details><summary>Conectar otro dispositivo</summary><p>Quien tenga este enlace puede ver y cambiar lo que tenga aquí.</p><button class="bot" id="ce">Copiar el enlace personal</button>${pega}</details>`:''}<div class="fin"><button class="bot" data-x>Cerrar</button></div>`,'opc');
   $('#ec').onclick=async()=>{if(!DATOS.conecta($('#ep').value))return dice('Ese enlace no es válido. Cópielo entero, desde https://.');dice('Conectando…');cierra();await DATOS.trae();pinta();if($('#aviso').hidden)dice('Hoja conectada')};
-  if($('#ce'))$('#ce').onclick=()=>copiaT(DATOS.enlace());$('#wa').onclick=anota;
+  if($('#ce'))$('#ce').onclick=()=>copiaT(DATOS.enlace());$('#wa').onclick=anota;if($('#oa'))$('#oa').onclick=ordenAuto;
   $('#cg').onclick=async()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(await DATOS.copia())],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=`notas-y-tareas-${hoy().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000)};
   $('#cr').onclick=()=>$('#cop').click()}
 $('#cop').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)try{const n=await DATOS.recupera(JSON.parse(await f.text()));cierra();pinta();dice(n==1?'Recuperada una anotación':`Recuperadas ${n} anotaciones`)}catch(x){dice(x instanceof SyntaxError?'Ese archivo no es una copia de Notas y tareas.':x.message)}};
 
 // ---------- arranque ----------
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tic)return hecha(b.dataset.tic);if('limpia'in b.dataset)return limpiaGuardadas();if(b.dataset.id&&b.closest('main'))return abreCosa(b.dataset.id);if(b.dataset.v){vista=b.dataset.v;persona='';$('#q').value='';pinta();scrollTo({top:0});return}
+document.addEventListener('click',e=>{if(Date.now()-trasPulsar<700&&e.target.closest('#v'))return;const pz=e.target.closest('#v .pz');if(organiza&&pz){org=pz.dataset.pz;$$('.pz.sel').forEach(x=>x.classList.remove('sel'));pz.classList.add('sel');return barra()}const b=e.target.closest('button');if(!b)return;if(b.dataset.m)return mueve(b.dataset.m);if(b.id=='ls')return history.back();if(b.id=='org')return entra();if(b.dataset.plg)return cambiaTam(b.dataset.plg,DATOS.una(b.dataset.plg).tam?'':'mini');if(b.dataset.tic)return hecha(b.dataset.tic);if('limpia'in b.dataset)return limpiaGuardadas();if(b.dataset.id&&b.closest('main'))return abreCosa(b.dataset.id);if(b.dataset.v){vista=b.dataset.v;persona='';$('#q').value='';pinta();scrollTo({top:0});return}
   if('p'in b.dataset){persona=persona==b.dataset.p?'':b.dataset.p;pinta();return}if('op'in b.dataset||b.id=='op')return opciones();if(b.id=='mas')anota()});
 $('#q').oninput=pinta;setInterval(cielo,3e5);
 TRASPASO.al(l=>{if(l.length)dice('Pendiente de pasar. '+l.join('. ')+'.')});

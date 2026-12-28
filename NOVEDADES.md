@@ -1,5 +1,11 @@
 # Novedades
 
+## 28/12/2026 · Mural organizable y dibujos más acertados
+- «Organizar», o mantener pulsada una pieza: subir, bajar, poner la primera o la última, o arrastrarla.
+- Cada pieza se reduce a una tira o se amplía a todo el ancho. La flecha de su esquina la reduce y la devuelve con un toque.
+- 197 iconos nuevos con sus palabras. Si no hay ninguno que corresponda, salen las siglas o la inicial.
+- «Dibujo» tiene buscador y enseña primero los que más se parecen a lo escrito.
+
 ## 28/12/2026 · Notas y tareas, con diseño nuevo
 - Nombre nuevo, «Notas y tareas», y diseño nuevo: un mural de piezas de color, con un dibujo relacionado con cada texto. Adiós a la costura.
 - Notas y tareas van separadas. Las tareas se marcan como hechas desde el propio mural.
