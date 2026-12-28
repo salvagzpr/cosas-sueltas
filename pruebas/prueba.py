@@ -69,6 +69,11 @@ with sync_playwright() as p:
     ck('Opciones');s('11-opciones');g.fill('#ep','hola');ck('Conectar');assert 'no es válido' in g.locator('#msg').inner_text();g.fill('#ep',O+'#enlace='+U.quote(G+'|'+K,safe=''));ck('Conectar');w(1500);C,F=HOJAS[G];assert len(C)==n and len(F)==2 and {x['foto'] for x in C.values() if x.get('foto')}==set(F),(len(C),len(F));assert g.evaluate('DATOS.pendientes()')==0 and not g.locator('.solo').count()
     # Otro dispositivo, con el enlace: recibe cosas y fotos, y el enlace desaparece de la barra
     h=nuevo();h.goto(O+'#enlace='+U.quote(G+'|'+K,safe=''));h.wait_for_selector('.ret img[src]',timeout=8000);assert '#' not in h.url and len(h.evaluate('DATOS.todas()'))==n
+    # Con la aplicación ya abierta, el enlace también conecta (solo cambia lo que va tras #); otra ventana abierta se entera; uno incompleto avisa.
+    x=nuevo();x.goto(O);y=x.context.new_page();y.goto(O);y.wait_for_timeout(500);x.locator('[data-op],#op').first.click();assert 'todavía no está conectada' in x.inner_text('dialog');bueno=O+'#enlace='+U.quote(G+'|'+K,safe='')
+    x.evaluate('u=>{location.href=u}',bueno[:-30]);x.wait_for_timeout(500);assert 'incompleto' in x.locator('#msg').inner_text() and '#' not in x.url and not x.evaluate('DATOS.hay()')
+    x.evaluate('u=>{location.href=u}',bueno);x.wait_for_selector('.ret img[src]',timeout=8000);assert '#' not in x.url and len(x.evaluate('DATOS.todas()'))==n and not x.locator('dialog').is_visible()
+    y.wait_for_selector('.ret img[src]',timeout=8000);x.locator('[data-op],#op').first.click();assert 'Conectada a su hoja' in x.inner_text('dialog');x.context.close()
     # Sin cobertura: queda aquí y sale al volver
     SIN[0]=1;g.locator('#mas').click();g.fill('#t','Sin cobertura');g.locator('#ok').click();w(1200);assert g.locator('#aviso').is_visible();SIN[0]=0;g.evaluate('DATOS.envia()');w(700);assert any(x['n']=='Sin cobertura' for x in C.values()) and g.locator('#aviso').is_hidden()
     # Otra hoja: sube también lo que ya se había enviado a la primera
