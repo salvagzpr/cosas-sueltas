@@ -13,8 +13,9 @@
 | 27/12/2026 | Lo publicado coincide con el repositorio y la página carga | Chrome de Salvador, en GitHub Pages | Correcto; vacía, sin anotar nada |
 
 | 28/12/2026 | Las tres pruebas con el diseño nuevo, en claro y oscuro | Chrome en el servidor de trabajo | Correcto, con hojas simuladas |
+| 28/12/2026 | Página en línea y script reales: una nota con tipo y fecha sube y vuelve igual; pasa a la hoja de Wishlist y se deshace | Chrome de Salvador | Correcto; datos de prueba borrados |
 
 ## Sin comprobar
 - En el móvil: elegir contacto, abrir WhatsApp y Google Calendar, y el formato exacto de lo que copia su WhatsApp.
-- Un traspaso real a cada aplicación.
+- Un traspaso real a Sitios y recetas, Garaje y Mis aplicaciones (Wishlist, comprobado).
 - En el móvil: instalación, cámara, «Compartir» desde WhatsApp y formato exacto de los mensajes copiados.
