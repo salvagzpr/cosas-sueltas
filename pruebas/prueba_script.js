@@ -20,6 +20,6 @@ pide('lote',{c:[{id:'b',d:{id:'b',n:'Vieja',mod:'2026-01-01'}}]});assert.equal(c
 pide('lote',{c:[{id:'b',d:{id:'b',n:'Dos',mod:'2026-01-03'}}]});assert.deepEqual(Object.keys(pide('fotos',{ids:['f1','f2']}).r),['f1']);
 pide('lote',{c:[{id:'a',d:null}]});assert.deepEqual(cosas().map(x=>x.id),['b']);assert.deepEqual(pide('fotos',{ids:['f1']}).r,{});assert(!pide('raro').ok);
 // Una hoja de la primera versión, sin las columnas nuevas: se añaden solas, al final, y no se pierde nada.
-{const h=L.h[0],i=h.d[0].indexOf('Tipo');h.d=h.d.map(f=>f.slice(0,i));assert.equal(h.d[0].length,12);assert.equal(cosas()[0].n,'Dos');assert.deepEqual(h.d[0].slice(12),['Tipo','Fecha y hora']);
-pide('lote',{c:[{id:'t',d:{id:'t',n:'Con fecha',tipo:'Tarea',cuando:'2027-01-05T10:00',mod:'2026-01-05'}}]});const t=cosas().find(x=>x.id=='t');assert.deepEqual([t.tipo,t.cuando],['Tarea','2027-01-05T10:00']);assert.equal(h.d[0].length,14)}
+{const h=L.h[0],i=h.d[0].indexOf('Tipo');h.d=h.d.map(f=>f.slice(0,i));assert.equal(h.d[0].length,12);assert.equal(cosas()[0].n,'Dos');assert.deepEqual(h.d[0].slice(12),['Tipo','Fecha y hora','Orden','Tamaño']);
+pide('lote',{c:[{id:'t',d:{id:'t',n:'Con fecha',tipo:'Tarea',cuando:'2027-01-05T10:00',orden:'-12.5',tam:'mini',mod:'2026-01-05'}}]});const t=cosas().find(x=>x.id=='t');assert.deepEqual([t.tipo,t.cuando,t.orden,t.tam],['Tarea','2027-01-05T10:00','-12.5','mini']);assert.equal(h.d[0].length,16)}
 console.log('Script: correcto');
