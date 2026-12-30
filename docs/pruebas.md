@@ -15,6 +15,9 @@
 
 | 28/12/2026 | Las tres pruebas con el diseño nuevo, en claro y oscuro | Chrome en el servidor de trabajo | Correcto, con hojas simuladas |
 | 28/12/2026 | Página en línea y script reales: una nota con tipo y fecha sube y vuelve igual; pasa a la hoja de Wishlist y se deshace | Chrome de Salvador | Correcto; datos de prueba borrados |
+| 30/12/2026 | Las cuatro pruebas con el mural compacto, en claro y oscuro. Con los mismos datos, la página pasa de unos 2.350 a 1.700 px de alto (varía: el reparto depende de identificadores aleatorios) | Chrome en el servidor de trabajo, 390 × 844 | Correcto, con hojas simuladas |
+
+La prueba de arrastre puede fallar a veces con «AssertionError: 0»: según el reparto, la pieza de destino queda bajo la barra de organizar. Ya pasaba antes del mural compacto. Repetirla.
 
 ## Sin comprobar
 - En el móvil: elegir contacto, abrir WhatsApp y Google Calendar, y el formato exacto de lo que copia su WhatsApp.

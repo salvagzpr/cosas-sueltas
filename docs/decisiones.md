@@ -2,6 +2,9 @@
 
 Lo más reciente, arriba.
 
+## 30/12/2026
+- **Mural un 20 % más compacto por defecto**, petición de Salvador: había mucho fondo de color, dibujos y texto muy grandes, y tenía que desplazarse demasiado. Se reduce todo en proporción y se mantienen las dos columnas: con tres, los títulos se cortarían en un móvil. El buscador y la barra inferior no cambian. Medidas en [diseno.md](diseno.md).
+
 ## 28/12/2026
 - **Alarma del móvil, descartada.** Salvador no la quiere a menos que sea con la función nativa, y una página no puede usarla. No proponer de nuevo la aplicación de apoyo.
 - **Mural organizable y tamaño por pieza**, petición de Salvador. Ver [organizar.md](organizar.md).

@@ -1,6 +1,6 @@
 # Pendientes (punto de retorno)
 
-Actualizado el 28/12/2026.
+Actualizado el 30/12/2026.
 
 ## Por decidir (Salvador)
 - Widget de Android: propuesto, sin empezar.
@@ -10,6 +10,7 @@ Actualizado el 28/12/2026.
 - [ ] Pasar lo que haya en la conversación de WhatsApp, pegando la lista entera.
 
 ## Por comprobar
+- En el móvil: si el tamaño del mural compacto (30/12/2026) es cómodo de leer y de tocar.
 - En el móvil: arrastrar y mantener pulsado al organizar, diseño nuevo, icono, «Compartir» desde WhatsApp, elegir contacto, calendario y un traspaso real.
 - Si queda ruido al copiar de su WhatsApp, pedirle el texto exacto (con datos inventados) y añadirlo a las pruebas.
 - Un enlace personal de otra hoja se acepta sin preguntar, aunque ya haya una conectada: valorar pedir confirmación.
