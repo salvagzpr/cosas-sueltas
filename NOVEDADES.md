@@ -1,5 +1,10 @@
 # Novedades
 
+## 30/12/2026 · Mural más compacto
+- Notas y tareas ocupan alrededor de un 20 % menos: texto, dibujos, márgenes y fondo de color. Caben más en pantalla.
+- La cabecera es más baja. El buscador no cambia.
+- También son más pequeños el Archivo, las piezas reducidas y las ampliadas.
+
 ## 30/12/2026 · Apertura inmediata
 - Se abre al instante con lo guardado en el móvil, también con mala cobertura.
 - Los cambios nuevos se descargan por detrás y se ven en la siguiente apertura.

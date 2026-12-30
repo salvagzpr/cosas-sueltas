@@ -1,6 +1,6 @@
 // Permite instalar la aplicación, abrirla al instante y usarla sin cobertura.
 // V debe ser igual al ?v= de index.html.
-const V=5,C='cs-'+V+'r',FIJOS=['./','index.html','manifest.json','icono.svg','icono-192.png','letras/titulo.woff2','letras/texto.woff2',...['estilo.css','texto.js','galeria.js','dibujos.js','datos.js','traspaso.js','app.js'].map(f=>f+'?v='+V)];
+const V=6,C='cs-'+V+'r',FIJOS=['./','index.html','manifest.json','icono.svg','icono-192.png','letras/titulo.woff2','letras/texto.woff2',...['estilo.css','texto.js','galeria.js','dibujos.js','datos.js','traspaso.js','app.js'].map(f=>f+'?v='+V)];
 // ---- Apertura inmediata: bloque común a todas las aplicaciones. Fuente y explicación: ops/docs/informes/apertura-rapida.md ----
 // Se enseña lo guardado sin esperar a la red. Unos segundos después se comprueba si hay versión nueva y, si la hay,
 // se guarda entera para la próxima apertura: nunca se mezclan archivos de dos versiones.
