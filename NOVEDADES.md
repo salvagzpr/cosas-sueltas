@@ -1,5 +1,10 @@
 # Novedades
 
+## 02/01/2027 · Lugares y rutas a «Por descubrir»
+- En «Pasar», «Un sitio para comer» es ahora «Un lugar o una ruta», y va a «Por descubrir», la antigua «Comida».
+- Pregunta qué es (ruta a pie o en coche, para comer, naturaleza, playa, hotel…) y destaca lo que parece por el título. Llega ya en su categoría.
+- Las recetas siguen pasando igual.
+
 ## 02/01/2027 · Notas ocultas
 - Arriba del todo, deslice hacia abajo hasta que se haga de noche y suelte: se abren las notas ocultas. En el ordenador, arrastre la cabecera hacia abajo con el ratón.
 - No aparecen en el mural, el archivo, el buscador ni los contadores. En su lista solo se ve el título.

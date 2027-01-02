@@ -16,7 +16,7 @@ Antes «Cosas sueltas»: el repositorio, la dirección, la hoja y las claves `cs
 - Sin foto se ve un icono relacionado con el texto. Los iconos van dentro del repositorio y con licencia libre: nunca se piden a internet.
 - `galeria.js` se genera: cambiar `galeria/iconos.txt` y ejecutar `galeria/genera.py`.
 - Lo que tenga otro sitio se pasa a su aplicación (`docs/traspaso.md`): esta no debe convertirse en gestor de proyectos.
-- Si cambian los campos de Wishlist, Sitios y recetas, Garaje o Mis aplicaciones, revisar `DEST` en `traspaso.js`.
+- Si cambian los campos de Wishlist, Por descubrir (repositorio `sitios-y-recetas`), Garaje o Mis aplicaciones, revisar `DEST` y `LUGAR` en `traspaso.js`.
 - La alarma del móvil está descartada por Salvador salvo con la función nativa.
 - El diseño es un mural de formas planas (`docs/diseno.md`). El tema de costura está descartado por Salvador.
 - El filtro de ruido nunca borra a escondidas: dice qué ha quitado y deja ver el original (`docs/texto.md`).
