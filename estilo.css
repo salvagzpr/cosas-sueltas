@@ -21,6 +21,9 @@ main{max-width:1280px;margin:auto}
 #busca{display:flex;background:var(--pa);justify-content:flex-end}#org{min-height:52px;padding:0 16px;font-weight:800;text-decoration:underline;text-underline-offset:4px;flex:none}#busca input{display:block;flex:1;min-width:0;height:52px;padding:0 16px;background:var(--pa);border:0;border-radius:0;font-size:19px}::placeholder{color:var(--sue);opacity:1}
 #gente{display:flex;overflow-x:auto;scrollbar-width:none;background:#17173a}#gente:empty{display:none}
 #gente button{color:#fff;font-weight:700;padding:0 16px;min-height:46px;white-space:nowrap;flex:none}#gente button[aria-pressed=true]{background:#ffd12e;color:#17173a}#gente b{font-weight:400}
+/* Notas ocultas: el cielo se estira al tirar hacia abajo y, pasado el tope, cae la noche */
+html{overscroll-behavior-y:contain}#cab{transition:background 1s,min-height .3s cubic-bezier(.2,.9,.3,1)}#cab.tira{transition:background .25s;min-height:calc(130px + env(safe-area-inset-top) + var(--tira,0px));user-select:none}#cab.tira #astro{translate:0 calc(var(--tira,0px)*.35)}#cab.tira[data-ya],[data-v=ocultas] #cab{--c0:#17173a;--as:#ffe9a8;color:#fff}#cab.tira[data-ya]:after{content:"Suelte para ver las notas ocultas";position:absolute;inset:auto 0 0;background:#2433d1;color:#fff;font-weight:800;padding:9px 16px}
+[data-v=ocultas]{--fo:#17173a;--fo2:#20204a}[data-v=ocultas] .vac,[data-v=ocultas] main h2{color:#fff}[data-v=ocultas] dialog{--fo:#dfe3f3;--fo2:#cfd5ec}@media(prefers-color-scheme:dark){[data-v=ocultas] dialog{--fo:#101029;--fo2:#1a1a3d}}.oc #t{font-size:23px;line-height:1.2;font-weight:600}
 /* Piezas */
 .fila{display:flex}.pz{position:relative;min-width:0;display:flex;background:var(--f);color:var(--t);overflow:hidden}
 .ab{flex:1;min-width:0;display:flex;flex-direction:column;text-align:left}

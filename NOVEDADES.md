@@ -1,5 +1,11 @@
 # Novedades
 
+## 02/01/2027 · Notas ocultas
+- Arriba del todo, deslice hacia abajo hasta que se haga de noche y suelte: se abren las notas ocultas. En el ordenador, arrastre la cabecera hacia abajo con el ratón.
+- No aparecen en el mural, el archivo, el buscador ni los contadores. En su lista solo se ve el título.
+- Para ocultar una que ya tenga: ábrala y toque «Ocultar esta nota», al final.
+- Lo que escriba allí se guarda tal cual, sin separar ni limpiar.
+
 ## 30/12/2026 · Mural más compacto
 - Notas y tareas ocupan alrededor de un 20 % menos: texto, dibujos, márgenes y fondo de color. Caben más en pantalla.
 - La cabecera es más baja. El buscador no cambia.

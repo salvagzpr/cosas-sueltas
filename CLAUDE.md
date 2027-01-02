@@ -36,6 +36,7 @@ Antes «Cosas sueltas»: el repositorio, la dirección, la hoja y las claves `cs
 - `docs/galeria.md`: iconos, palabras y cómo ampliarlos.
 - `docs/traspaso.md`: pasar algo a la hoja de otra aplicación.
 - `docs/telefono.md`: calendario, WhatsApp y alarmas.
+- `docs/ocultas.md`: notas ocultas: gesto, qué las esconde y qué no protegen.
 - `docs/diseno.md`: el mural: piezas, dibujos, letras y movimiento.
 - `docs/decisiones.md`: decisiones y descartes, con su motivo.
 - `docs/aprendizajes.md`: errores resueltos, límites y trucos.
