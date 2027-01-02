@@ -20,7 +20,7 @@
 - La foto se reduce a 1.100 píxeles como máximo y pierde sus datos de ubicación. Una foto por cosa.
 
 ## Cada cosa
-- Los campos se guardan solos. Tipos: Tarea y Nota; lo anterior al 28/12/2026 no lo lleva y se deduce al mostrarlo. Estados: Por hacer, Hecha (en una nota, «Archivar») y En otro sitio. Los dos últimos están en Archivo y se pueden devolver.
+- Los campos se guardan solos. Tipos: Tarea y Nota; lo anterior al 28/12/2026 no lo lleva y se deduce al mostrarlo. Estados: Por hacer, Hecha (en una nota, «Archivar») y En otro sitio; además, Oculta ([ocultas.md](ocultas.md)). Hecha y En otro sitio están en Archivo y se pueden devolver.
 - Orden: primero lo que tiene fecha; después, lo último anotado. Se cambia a mano: [organizar.md](organizar.md).
 - «Enviar a alguien» abre el menú de compartir del dispositivo con el texto; no envía nada por sí solo.
 - Las personas se agrupan sin distinguir mayúsculas ni tildes.

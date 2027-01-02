@@ -2,6 +2,10 @@
 
 Lo más reciente, arriba.
 
+## 02/01/2027
+- **Notas ocultas al deslizar hacia abajo**, petición de Salvador. Ver [ocultas.md](ocultas.md). Son un estado más («Oculta») y no una columna nueva: así no cambia el script ni su implementación.
+- **Claude no escribe claves ni números de identificación en la aplicación.** Salvador los pega él.
+
 ## 30/12/2026
 - **Mural un 20 % más compacto por defecto**, petición de Salvador: había mucho fondo de color, dibujos y texto muy grandes, y tenía que desplazarse demasiado. Se reduce todo en proporción y se mantienen las dos columnas: con tres, los títulos se cortarían en un móvil. El buscador y la barra inferior no cambian. Medidas en [diseno.md](diseno.md).
 
